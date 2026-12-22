@@ -236,7 +236,7 @@
                     <span>Vehicle GPS/GSM Tracker</span>
                     <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300 font-bold">FYP</span>
                   </div>
-                  <div class="text-sm font-bold text-amber-400 font-mono mt-0.5" id="heroVehicleStatus">TRACKING | 34.0151°N, 71.5249°E</div>
+                  <div class="text-sm font-bold text-amber-400 font-mono mt-0.5" id="heroVehicleStatus">TRACKING | GT Rd → Charsadda</div>
                 </div>
                 <i class="fa-solid fa-location-crosshairs text-amber-400 text-xl"></i>
               </div>
@@ -672,14 +672,31 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Interactive Map -->
           <div class="lg:col-span-7 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-1 rounded bg-blue-950 text-blue-300 border border-blue-500/30 font-semibold">
+                  <i class="fa-solid fa-route mr-1"></i> Peshawar GT Road ↔ Charsadda (31.8 km)
+                </span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button onclick="setVehMapLayer('googleRoad')" id="btnMapRoad" class="map-layer-btn px-2.5 py-1 rounded bg-blue-600 text-white font-semibold transition-all">Google Map</button>
+                <button onclick="setVehMapLayer('googleSat')" id="btnMapSat" class="map-layer-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold transition-all">Satellite</button>
+                <button onclick="setVehMapLayer('osm')" id="btnMapOsm" class="map-layer-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold transition-all">OSM</button>
+              </div>
+            </div>
             <div id="vehicleMap" class="w-full h-80 sm:h-96 rounded-xl border border-slate-700 overflow-hidden shadow-inner"></div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <div class="font-mono">
-                GPS: <span id="vehCoords" class="text-amber-400 font-bold">34.0151° N, 71.5249° E</span>
+                GPS: <span id="vehCoords" class="text-amber-400 font-bold">34.0124° N, 71.5784° E</span> <span class="text-slate-500" id="vehLocName">(Peshawar GT Road)</span>
               </div>
-              <a id="vehMapsLink" href="https://maps.google.com/?q=34.0151,71.5249" target="_blank" class="text-teal-400 hover:underline flex items-center gap-1 font-semibold">
-                <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
-              </a>
+              <div class="flex items-center gap-3 flex-wrap">
+                <a id="vehMapsLink" href="https://www.google.com/maps?q=34.01235,71.57838" target="_blank" class="text-teal-400 hover:underline flex items-center gap-1 font-semibold">
+                  <i class="fa-solid fa-location-dot"></i> Current Pin
+                </a>
+                <a href="https://www.google.com/maps/dir/34.01235,71.57838/34.15008,71.74232" target="_blank" class="text-blue-400 hover:underline flex items-center gap-1 font-semibold">
+                  <i class="fa-solid fa-route"></i> Full Route on Google Maps
+                </a>
+              </div>
             </div>
           </div>
 
@@ -734,7 +751,7 @@
                 <span id="vehSmsTime" class="font-mono text-slate-500">Standby</span>
               </div>
               <pre id="vehSmsPreview" class="text-[11px] font-mono text-emerald-300 whitespace-pre-wrap leading-relaxed bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">SYSTEM READY.
-GPS Lock: 3D Fix (Peshawar - Charsadda Route)
+GPS Lock: 3D Fix (Peshawar GT Rd - Charsadda, PK)
 Monitoring vibration sensor, door &amp; ignition...</pre>
               <a id="vehWaShare" href="https://wa.me/923159915537?text=Vehicle%20Tracking%20Demo%20Status:%20Tracking%20Normal%20at%2034.0151,71.5249" target="_blank" class="block text-center text-[11px] text-emerald-400 hover:underline font-semibold">
                 <i class="fa-brands fa-whatsapp mr-1"></i> Preview Alert on WhatsApp (0315-9915537)
@@ -1584,13 +1601,10 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
     }
 
     // 3c. FLAGSHIP: GSM/GPS Vehicle Location Tracking & Accident Detection (FYP)
-    const VEH_ROUTE = [
-      [34.0151, 71.5249], [34.0225, 71.5450], [34.0310, 71.5680],
-      [34.0450, 71.5920], [34.0610, 71.6150], [34.0820, 71.6380],
-      [34.1040, 71.6620], [34.1260, 71.6880], [34.1480, 71.7180],
-      [34.1500, 71.7400]
-    ];
+    // Real driving route: Peshawar GT Road (N-5) -> M-1/Charsadda Link -> Charsadda, Pakistan (31.84 km)
+    const VEH_ROUTE = [[34.01235,71.57838],[34.01297,71.57827],[34.01349,71.5793],[34.01438,71.58045],[34.01453,71.5831],[34.01447,71.58442],[34.01438,71.58553],[34.01522,71.58595],[34.01581,71.59281],[34.01622,71.60336],[34.01675,71.61342],[34.01726,71.62469],[34.01791,71.63096],[34.01945,71.64196],[34.01981,71.64672],[34.02022,71.6473],[34.02283,71.64514],[34.02499,71.64436],[34.02595,71.64404],[34.02654,71.64391],[34.0269,71.64464],[34.02705,71.6482],[34.02972,71.66205],[34.03325,71.67023],[34.04143,71.67911],[34.04475,71.68685],[34.04732,71.69523],[34.05685,71.7037],[34.07316,71.71137],[34.08342,71.71992],[34.08575,71.72625],[34.08795,71.73653],[34.0911,71.74041],[34.10079,71.74164],[34.10898,71.7431],[34.114,71.75168],[34.11627,71.76367],[34.1171,71.77738],[34.11812,71.78267],[34.12068,71.783],[34.12301,71.78507],[34.12472,71.7835],[34.12678,71.781],[34.12857,71.77857],[34.13278,71.77289],[34.139,71.76464],[34.14418,71.75771],[34.14919,71.751],[34.15154,71.74607],[34.15083,71.74425],[34.15008,71.74232]];
     let vehIdx = 0;
+    let vehDir = 1; // Drives Peshawar GT Road -> Charsadda -> back
     let vehDriving = true;
     let vehEngineCut = false;
     let vehIgnitionOn = true;
@@ -1598,33 +1612,105 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
     let vehAccident = false;
     let vehicleMap = null;
     let vehicleMarker = null;
+    let vehTileLayers = {};
+    let currentMapLayer = null;
+
+    function getApproxLandmark(idx) {
+      const pct = idx / (VEH_ROUTE.length - 1);
+      if (pct < 0.14) return 'Peshawar GT Road';
+      if (pct < 0.30) return 'GT Road (Tarnab / Chamkani)';
+      if (pct < 0.48) return 'M-1 / Charsadda Link Road';
+      if (pct < 0.70) return 'Near Sardaryab / Interchange';
+      if (pct < 0.88) return 'Charsadda Road Approach';
+      return 'Charsadda City';
+    }
 
     function initVehicleMap() {
       const mapEl = document.getElementById('vehicleMap');
       if (!mapEl || typeof L === 'undefined') return;
 
-      vehicleMap = L.map('vehicleMap', { zoomControl: true }).setView(VEH_ROUTE[0], 11);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        maxZoom: 18
-      }).addTo(vehicleMap);
+      vehicleMap = L.map('vehicleMap', { zoomControl: true });
 
-      L.polyline(VEH_ROUTE, { color: '#14b8a6', weight: 3, opacity: 0.7, dashArray: '6 6' }).addTo(vehicleMap);
+      vehTileLayers = {
+        googleRoad: L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+          subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+          attribution: '&copy; Google Maps (Pakistan)',
+          maxZoom: 20
+        }),
+        googleSat: L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+          subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+          attribution: '&copy; Google Maps Satellite',
+          maxZoom: 20
+        }),
+        osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap',
+          maxZoom: 19
+        })
+      };
 
+      currentMapLayer = vehTileLayers.googleRoad.addTo(vehicleMap);
+
+      // Google Maps-style blue navigation polyline
+      const poly = L.polyline(VEH_ROUTE, { color: '#2563eb', weight: 5, opacity: 0.9 }).addTo(vehicleMap);
+      L.polyline(VEH_ROUTE, { color: '#38bdf8', weight: 2, opacity: 0.9, dashArray: '6 6' }).addTo(vehicleMap);
+
+      // Start Marker: Peshawar GT Road
+      const startIcon = L.divIcon({
+        className: '',
+        html: '<div style="background:#10b981;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.45);">GT Road, Peshawar</div>',
+        iconSize: [110, 22],
+        iconAnchor: [55, 28]
+      });
+      L.marker(VEH_ROUTE[0], { icon: startIcon }).addTo(vehicleMap).bindPopup('<b>Start:</b> Peshawar GT Road (N-5), Pakistan');
+
+      // End Marker: Charsadda
+      const endIcon = L.divIcon({
+        className: '',
+        html: '<div style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.45);">Charsadda</div>',
+        iconSize: [74, 22],
+        iconAnchor: [37, 28]
+      });
+      L.marker(VEH_ROUTE[VEH_ROUTE.length - 1], { icon: endIcon }).addTo(vehicleMap).bindPopup('<b>Destination:</b> Charsadda, KP, Pakistan');
+
+      // Moving Vehicle Marker
       const icon = L.divIcon({
         className: '',
-        html: '<div id="vehPin" style="width:20px;height:20px;border-radius:50%;background:#f59e0b;border:3px solid #fff;box-shadow:0 0 14px rgba(245,158,11,0.9);"></div>',
-        iconSize: [20, 20],
-        iconAnchor: [10, 10]
+        html: '<div id="vehPin" style="width:22px;height:22px;border-radius:50%;background:#f59e0b;border:3px solid #fff;box-shadow:0 0 14px rgba(245,158,11,0.95);display:flex;align-items:center;justify-content:center;color:#0f172a;font-size:10px;"><i class="fa-solid fa-car"></i></div>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
       });
-      vehicleMarker = L.marker(VEH_ROUTE[0], { icon }).addTo(vehicleMap);
+      vehicleMarker = L.marker(VEH_ROUTE[0], { icon, zIndexOffset: 1000 }).addTo(vehicleMap);
+
+      // Fit full Peshawar GT Road <-> Charsadda route cleanly in view
+      vehicleMap.fitBounds(poly.getBounds(), { padding: [36, 36] });
+    }
+
+    function setVehMapLayer(key) {
+      if (!vehicleMap || !vehTileLayers[key]) return;
+      if (currentMapLayer) vehicleMap.removeLayer(currentMapLayer);
+      currentMapLayer = vehTileLayers[key].addTo(vehicleMap);
+
+      const mapBtns = {
+        googleRoad: 'btnMapRoad',
+        googleSat: 'btnMapSat',
+        osm: 'btnMapOsm'
+      };
+      Object.entries(mapBtns).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = k === key
+          ? 'map-layer-btn px-2.5 py-1 rounded bg-blue-600 text-white font-semibold transition-all'
+          : 'map-layer-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold transition-all';
+      });
     }
 
     function updateVehReadouts() {
       const [lat, lng] = VEH_ROUTE[vehIdx];
-      const latS = lat.toFixed(4);
-      const lngS = lng.toFixed(4);
+      const latS = lat.toFixed(5);
+      const lngS = lng.toFixed(5);
+      const locName = getApproxLandmark(vehIdx);
       const coordsEl = document.getElementById('vehCoords');
+      const locEl = document.getElementById('vehLocName');
       const heroEl = document.getElementById('heroVehicleStatus');
       const mapsLink = document.getElementById('vehMapsLink');
       const waLink = document.getElementById('vehWaShare');
@@ -1632,41 +1718,45 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
       const speedEl = document.getElementById('vehSpeed');
       const pin = document.getElementById('vehPin');
 
-      if (coordsEl) coordsEl.innerText = latS + '° N, ' + lngS + '° E';
-      if (mapsLink) mapsLink.href = 'https://maps.google.com/?q=' + latS + ',' + lngS;
-      if (vehicleMarker) vehicleMarker.setLatLng([lat, lng]);
+      if (coordsEl) coordsEl.innerText = lat.toFixed(4) + '° N, ' + lng.toFixed(4) + '° E';
+      if (locEl) locEl.innerText = '(' + locName + ')';
+      if (mapsLink) mapsLink.href = 'https://www.google.com/maps?q=' + latS + ',' + lngS;
+      if (vehicleMarker) {
+        vehicleMarker.setLatLng([lat, lng]);
+        vehicleMarker.bindPopup('<b>Vehicle GPS</b><br>' + locName + '<br>' + latS + ', ' + lngS + '<br><a href="https://www.google.com/maps?q=' + latS + ',' + lngS + '" target="_blank">Open in Google Maps</a>');
+      }
 
       if (vehAccident) {
         badge.innerText = '⚠ ACCIDENT DETECTED';
         badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-red-950 text-red-400 border border-red-500/60 font-mono font-bold animate-pulse';
         speedEl.innerText = '0 km/h';
-        if (heroEl) heroEl.innerText = 'ALERT | ' + latS + '°N, ' + lngS + '°E';
-        if (pin) { pin.style.background = '#ef4444'; pin.style.boxShadow = '0 0 20px rgba(239,68,68,1)'; }
+        if (heroEl) heroEl.innerText = 'ALERT | ' + locName;
+        if (pin) { pin.style.background = '#ef4444'; pin.style.color = '#fff'; pin.style.boxShadow = '0 0 20px rgba(239,68,68,1)'; }
       } else if (vehEngineCut) {
         badge.innerText = '■ ENGINE IMMOBILIZED';
         badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-500/50 font-mono font-bold';
         speedEl.innerText = '0 km/h';
-        if (heroEl) heroEl.innerText = 'IMMOBILIZED | ' + latS + '°N, ' + lngS + '°E';
-        if (pin) { pin.style.background = '#64748b'; pin.style.boxShadow = '0 0 10px rgba(100,116,139,0.8)'; }
+        if (heroEl) heroEl.innerText = 'STOPPED | ' + locName;
+        if (pin) { pin.style.background = '#64748b'; pin.style.color = '#fff'; pin.style.boxShadow = '0 0 10px rgba(100,116,139,0.8)'; }
       } else if (!vehIgnitionOn || !vehDriving) {
         badge.innerText = '● PARKED / PAUSED';
         badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-mono font-bold';
         speedEl.innerText = '0 km/h';
-        if (heroEl) heroEl.innerText = 'PARKED | ' + latS + '°N, ' + lngS + '°E';
-        if (pin) { pin.style.background = '#38bdf8'; pin.style.boxShadow = '0 0 12px rgba(56,189,248,0.8)'; }
+        if (heroEl) heroEl.innerText = 'PARKED | ' + locName;
+        if (pin) { pin.style.background = '#38bdf8'; pin.style.color = '#0f172a'; pin.style.boxShadow = '0 0 12px rgba(56,189,248,0.8)'; }
       } else {
-        const spd = 42 + Math.floor(Math.random() * 18);
+        const spd = 48 + Math.floor(Math.random() * 20);
         badge.innerText = '● TRACKING NORMAL';
         badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-mono font-bold';
         speedEl.innerText = spd + ' km/h';
-        if (heroEl) heroEl.innerText = 'TRACKING | ' + latS + '°N, ' + lngS + '°E';
-        if (pin) { pin.style.background = '#f59e0b'; pin.style.boxShadow = '0 0 14px rgba(245,158,11,0.9)'; }
+        if (heroEl) heroEl.innerText = 'TRACKING | ' + locName;
+        if (pin) { pin.style.background = '#f59e0b'; pin.style.color = '#0f172a'; pin.style.boxShadow = '0 0 14px rgba(245,158,11,0.95)'; }
       }
 
       if (waLink) {
         const statusTxt = vehAccident ? 'ACCIDENT ALERT' : (vehEngineCut ? 'Engine Immobilized' : 'Tracking Normal');
         waLink.href = 'https://wa.me/923159915537?text=' + encodeURIComponent(
-          'Vehicle Tracking Demo: ' + statusTxt + '\nLocation: https://maps.google.com/?q=' + latS + ',' + lngS
+          'Vehicle Tracking Demo: ' + statusTxt + '\nArea: ' + locName + '\nLocation: https://www.google.com/maps?q=' + latS + ',' + lngS
         );
       }
     }
@@ -1691,7 +1781,7 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
       const [lat, lng] = VEH_ROUTE[vehIdx];
       if (vehEngineCut) {
         btn.innerHTML = '<i class="fa-solid fa-key"></i> Restore Engine';
-        setVehSms('SMS CMD: #STOP -> RELAY CUT\nEngine immobilized remotely!\nLocation: https://maps.google.com/?q=' + lat.toFixed(4) + ',' + lng.toFixed(4), 'Relay Cutoff');
+        setVehSms('SMS CMD: #STOP -> RELAY CUT\nEngine immobilized remotely!\nLocation: https://www.google.com/maps?q=' + lat.toFixed(4) + ',' + lng.toFixed(4), 'Relay Cutoff');
       } else {
         btn.innerHTML = '<i class="fa-solid fa-power-off"></i> Immobilize Engine';
         setVehSms('SMS CMD: #START -> RELAY ON\nEngine power restored.', 'Restored');
@@ -1714,7 +1804,7 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
       el.className = 'font-bold font-mono mt-0.5 ' + (vehDoorOpen ? 'text-amber-400' : 'text-slate-200');
       if (vehDoorOpen) {
         const [lat, lng] = VEH_ROUTE[vehIdx];
-        setVehSms('SECURITY ALERT: Vehicle door opened!\nIgnition: ' + (vehIgnitionOn ? 'ON' : 'OFF') + '\nMap: https://maps.google.com/?q=' + lat.toFixed(4) + ',' + lng.toFixed(4), 'Door Alert');
+        setVehSms('SECURITY ALERT: Vehicle door opened!\nIgnition: ' + (vehIgnitionOn ? 'ON' : 'OFF') + '\nMap: https://www.google.com/maps?q=' + lat.toFixed(4) + ',' + lng.toFixed(4), 'Door Alert');
       }
     }
 
@@ -1725,7 +1815,7 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
       document.getElementById('vehImpact').innerText = 'HIGH (6.8g)';
       document.getElementById('vehImpact').className = 'text-xl font-bold font-mono text-red-400 mt-0.5';
       setVehSms(
-        '🚨 EMERGENCY: ACCIDENT DETECTED!\nVibration sensor triggered impact alert.\nGoogle Maps Location:\nhttps://maps.google.com/?q=' + lat.toFixed(4) + ',' + lng.toFixed(4) + '\nAlert sent via SIM800 GSM.',
+        '🚨 EMERGENCY: ACCIDENT DETECTED!\nVibration sensor triggered impact alert.\nGoogle Maps Location:\nhttps://www.google.com/maps?q=' + lat.toFixed(4) + ',' + lng.toFixed(4) + '\nAlert sent via SIM800 GSM.',
         'SMS SENT!'
       );
       if (vehicleMap) vehicleMap.panTo([lat, lng]);
@@ -1752,10 +1842,12 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
 
     setInterval(() => {
       if (vehDriving && !vehEngineCut && !vehAccident && vehIgnitionOn) {
-        vehIdx = (vehIdx + 1) % VEH_ROUTE.length;
+        vehIdx += vehDir;
+        if (vehIdx >= VEH_ROUTE.length - 1) { vehIdx = VEH_ROUTE.length - 1; vehDir = -1; }
+        else if (vehIdx <= 0) { vehIdx = 0; vehDir = 1; }
         updateVehReadouts();
       }
-    }, 2400);
+    }, 1500);
 
     // 3d. Shallow Geothermal Chart & Simulator
     let geoChart = null;
