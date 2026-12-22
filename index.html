@@ -9,6 +9,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN for real-time telemetry -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Leaflet.js CSS & JS for GSM/GPS Live Vehicle Tracking Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
@@ -48,6 +51,32 @@
     }
     .glow-teal {
       box-shadow: 0 0 35px -5px rgba(0, 199, 183, 0.25);
+    }
+    .lcd-screen {
+      background: #1a472a;
+      color: #a7f3d0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.6);
+      border: 3px solid #334155;
+      text-shadow: 0 0 6px rgba(110, 231, 183, 0.45);
+    }
+    .tft-screen {
+      background: #050b18;
+      border: 4px solid #334155;
+      box-shadow: inset 0 0 16px rgba(6, 182, 212, 0.15);
+    }
+    .tft-mirrored {
+      transform: scaleX(-1);
+    }
+    .demo-highlight {
+      box-shadow: 0 0 0 2px #14b8a6, 0 0 30px -5px rgba(20, 184, 166, 0.45) !important;
+    }
+    #vehicleMap {
+      background: #0f172a;
+      z-index: 1;
+    }
+    .leaflet-container {
+      font-family: inherit;
     }
   </style>
 </head>
@@ -200,11 +229,22 @@
                 </div>
                 <i class="fa-solid fa-heart-pulse text-emerald-400 text-xl"></i>
               </div>
+
+              <div class="bg-slate-900/80 p-3.5 rounded-xl border border-amber-500/30 flex justify-between items-center">
+                <div>
+                  <div class="text-xs text-amber-300 flex items-center gap-1.5">
+                    <span>Vehicle GPS/GSM Tracker</span>
+                    <span class="px-1.5 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300 font-bold">FYP</span>
+                  </div>
+                  <div class="text-sm font-bold text-amber-400 font-mono mt-0.5" id="heroVehicleStatus">TRACKING | 34.0151°N, 71.5249°E</div>
+                </div>
+                <i class="fa-solid fa-location-crosshairs text-amber-400 text-xl"></i>
+              </div>
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-800 text-center">
               <a href="#telemetry" class="text-xs text-teal-400 hover:text-teal-300 font-semibold inline-flex items-center gap-1.5">
-                <span>Interact with live simulators below</span>
+                <span>Explore all 9 live interactive demos below</span>
                 <i class="fa-solid fa-arrow-down"></i>
               </a>
             </div>
@@ -316,77 +356,193 @@
     </div>
   </section>
 
-  <!-- ==================== FEATURED PROJECTS ==================== -->
+  <!-- ==================== FEATURED PROJECTS (ALL 9 GITHUB PROJECTS) ==================== -->
   <section id="projects" class="py-16 bg-slate-900/40 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <span class="text-teal-400 font-semibold text-xs tracking-wider uppercase">Open-Source & Complete Builds</span>
+          <span class="text-teal-400 font-semibold text-xs tracking-wider uppercase">All 9 Open-Source Builds • Every Project Live Online</span>
           <h2 class="text-3xl font-extrabold text-white mt-1">Featured Engineering Projects</h2>
         </div>
-        <p class="text-sm text-slate-400 max-w-md mt-2 md:mt-0">
-          Any of these systems can be custom built, fabricated, and adapted for your specific commercial or academic project needs.
+        <p class="text-sm text-slate-400 max-w-md">
+          Every published GitHub repository is featured below with an interactive live demo simulator you can test directly in your browser.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-        <!-- Project 1: Geothermal -->
+        <!-- Project 1: FINAL YEAR PROJECT - GSM/GPS Vehicle Tracking & Accident Detection -->
+        <div class="bg-slate-900 border-2 border-amber-500/50 hover:border-amber-400 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-xl relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between mb-3 gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-slate-950">Final Year Project</span>
+                <span class="px-2.5 py-1 rounded text-xs font-mono bg-amber-900/40 text-amber-300 border border-amber-500/30">Arduino + GPS/GSM</span>
+              </div>
+              <button onclick="jumpToDemo('vehicle')" class="text-xs text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+                <i class="fa-solid fa-play"></i> Live Map Demo
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition-colors">
+              GSM/GPS Vehicle Tracking &amp; Accident Detection
+            </h3>
+            <p class="text-sm text-slate-400 mt-2">
+              Real-time vehicle location tracking, automatic accident detection via vibration sensor, emergency SMS alerts with Google Maps links, door &amp; ignition monitoring, and remote anti-theft engine immobilization.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <a href="https://github.com/Engrhanifkhan/GSM-GPS-Based-Vehicle-Location-Tracking-System-with-Accident-Detection" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-brands fa-github text-base"></i> View Code
+            </a>
+            <button onclick="openBOMModal('VehicleFYP')" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-300 px-3 py-1.5 rounded-lg border border-amber-500/30 transition-colors font-semibold">
+              Components &amp; Build
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 2: Geothermal -->
         <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
           <div>
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 gap-2">
               <span class="px-2.5 py-1 rounded text-xs font-mono bg-teal-900/50 text-teal-300 border border-teal-500/30">ESP32 + Adafruit IO</span>
-              <a href="https://engrhanifkhan.github.io/shallow-geothermal-monitor/" target="_blank" class="text-xs text-emerald-400 hover:underline flex items-center gap-1">
-                <i class="fa-solid fa-globe"></i> Live Web Demo
-              </a>
+              <button onclick="jumpToDemo('geothermal')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-teal-400 transition-colors">
               Shallow Geothermal Telemetry System
             </h3>
             <p class="text-sm text-slate-400 mt-2">
-              Modular Horizontal Ground Heat Exchanger (HGHE) telemetry with multi-depth DS18B20 OneWire temperature logging, ESP32 firmware, COP thermodynamics, and live GitHub Pages web dashboard.
+              Modular Horizontal Ground Heat Exchanger (HGHE) telemetry with multi-depth DS18B20 OneWire temperature logging, ESP32 firmware, COP thermodynamics, and standalone live web dashboard.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <a href="https://github.com/Engrhanifkhan/shallow-geothermal-monitor" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
-              <i class="fa-brands fa-github text-base"></i> View Code
-            </a>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <a href="https://github.com/Engrhanifkhan/shallow-geothermal-monitor" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
+                <i class="fa-brands fa-github text-base"></i> Code
+              </a>
+              <a href="https://engrhanifkhan.github.io/shallow-geothermal-monitor/" target="_blank" class="text-xs text-teal-400 hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-globe"></i> Site
+              </a>
+            </div>
             <button onclick="openBOMModal('Geothermal')" class="text-xs bg-slate-800 hover:bg-slate-700 text-teal-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
-              Components & Custom Build
+              Components &amp; Build
             </button>
           </div>
         </div>
 
-        <!-- Project 2: Water Tank Level -->
-        <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+        <!-- Project 3: Water Tank Level -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
           <div>
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 gap-2">
               <span class="px-2.5 py-1 rounded text-xs font-mono bg-cyan-900/50 text-cyan-300 border border-cyan-500/30">ESP-NOW + Blynk IoT</span>
-              <span class="text-xs text-slate-400">Ultrasonic + SSR</span>
+              <button onclick="jumpToDemo('tank')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-              Wireless Tank Level & Pump Control
+              Wireless Tank Level &amp; Pump Control
             </h3>
             <p class="text-sm text-slate-400 mt-2">
               Dual-mode water resource automation platform with ESP-NOW zero-latency peer-to-peer transmission, AJ-SR04M waterproof ultrasonic sensing, SSR pump automation, and Blynk cloud telemetry.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <a href="https://github.com/Engrhanifkhan/wireless-tank-level-indicator" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
               <i class="fa-brands fa-github text-base"></i> View Code
             </a>
             <button onclick="openBOMModal('TankLevel')" class="text-xs bg-slate-800 hover:bg-slate-700 text-cyan-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
-              Components & Custom Build
+              Components &amp; Build
             </button>
           </div>
         </div>
 
-        <!-- Project 3: ILI9341 TFT Display -->
-        <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+        <!-- Project 4: Smart Emergency Response -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-red-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded text-xs font-mono bg-blue-900/50 text-blue-300 border border-blue-500/30">SPI 320x240</span>
-              <span class="text-xs text-slate-400">Adafruit GFX</span>
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span class="px-2.5 py-1 rounded text-xs font-mono bg-red-900/50 text-red-300 border border-red-500/30">ECG + SpO2 + GSM</span>
+              <button onclick="jumpToDemo('ecg')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors">
+              Smart Healthcare &amp; Emergency Response
+            </h3>
+            <p class="text-sm text-slate-400 mt-2">
+              Accident victim telemetry system with AD8232 ECG front-end, MAX30102 SpO2 &amp; HR, body temperature probe, NEO-6M GPS tracking, and automated SIM800L emergency SMS dispatcher.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <a href="https://github.com/Engrhanifkhan/Smart-Emergency-Response-System-For-Accident-Victims" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-brands fa-github text-base"></i> View Code
+            </a>
+            <button onclick="openBOMModal('Emergency')" class="text-xs bg-slate-800 hover:bg-slate-700 text-red-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
+              Components &amp; Build
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 5: Smart Irrigation System (NEW) -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-emerald-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span class="px-2.5 py-1 rounded text-xs font-mono bg-emerald-900/50 text-emerald-300 border border-emerald-500/30">ESP32 + Blynk IoT</span>
+              <button onclick="jumpToDemo('irrigation')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">
+              ESP32 Smart Irrigation System
+            </h3>
+            <p class="text-sm text-slate-400 mt-2">
+              Automated watering controller with soil moisture calibration, DHT temperature/humidity sensing, rain sensor interlock, 16×2 I2C LCD, AUTO/MANUAL modes, and Blynk cloud dashboard.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <a href="https://github.com/Engrhanifkhan/smart-irrigation-system" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-brands fa-github text-base"></i> View Code
+            </a>
+            <button onclick="openBOMModal('Irrigation')" class="text-xs bg-slate-800 hover:bg-slate-700 text-emerald-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
+              Components &amp; Build
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 6: 3D Printer Controller -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-orange-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span class="px-2.5 py-1 rounded text-xs font-mono bg-orange-900/50 text-orange-300 border border-orange-500/30">Dual-Zone SSR</span>
+              <button onclick="jumpToDemo('printer')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">
+              ESP32 3D Printer Enclosure Controller
+            </h3>
+            <p class="text-sm text-slate-400 mt-2">
+              Chamber &amp; bed regulation unit with 3x DS18B20 OneWire sensors, dual-zone SSR heater control, thermal runaway safety, and cloud monitoring via Blynk IoT.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <a href="https://github.com/Engrhanifkhan/esp32-3d-printer-controller" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-brands fa-github text-base"></i> View Code
+            </a>
+            <button onclick="openBOMModal('3DPrinter')" class="text-xs bg-slate-800 hover:bg-slate-700 text-orange-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
+              Components &amp; Build
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 7: ILI9341 TFT Display -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span class="px-2.5 py-1 rounded text-xs font-mono bg-blue-900/50 text-blue-300 border border-blue-500/30">SPI 320×240</span>
+              <button onclick="jumpToDemo('tft')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition-colors">
               ESP32 ILI9341 SPI TFT Suite
@@ -395,84 +551,64 @@
               Hardware testing suite and telemetry dashboard for ESP32 and 2.8" SPI ILI9341 TFT display. Includes low-level MADCTL 0x36 mirror text hardware register fix and benchmark widgets.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <a href="https://github.com/Engrhanifkhan/esp32-ili9341-tft-display" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
               <i class="fa-brands fa-github text-base"></i> View Code
             </a>
             <button onclick="openBOMModal('TFT')" class="text-xs bg-slate-800 hover:bg-slate-700 text-blue-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
-              Components & Custom Build
+              Components &amp; Build
             </button>
           </div>
         </div>
 
-        <!-- Project 4: 3D Printer Controller -->
-        <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+        <!-- Project 8: Automated Imagery -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-purple-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
           <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded text-xs font-mono bg-orange-900/50 text-orange-300 border border-orange-500/30">Dual-Zone SSR</span>
-              <span class="text-xs text-slate-400">3x DS18B20</span>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">
-              ESP32 3D Printer Enclosure Controller
-            </h3>
-            <p class="text-sm text-slate-400 mt-2">
-              Chamber & bed regulation unit with 3x DS18B20 OneWire sensors, dual-zone SSR PID heating control, safety thermal runaways, and cloud monitoring via Blynk IoT.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <a href="https://github.com/Engrhanifkhan/esp32-3d-printer-controller" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
-              <i class="fa-brands fa-github text-base"></i> View Code
-            </a>
-            <button onclick="openBOMModal('3DPrinter')" class="text-xs bg-slate-800 hover:bg-slate-700 text-orange-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
-              Components & Custom Build
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 5: Emergency Response -->
-        <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="px-2.5 py-1 rounded text-xs font-mono bg-red-900/50 text-red-300 border border-red-500/30">ECG + SpO2 + GSM</span>
-              <span class="text-xs text-slate-400">NEO-6M GPS</span>
-            </div>
-            <h3 class="text-xl font-bold text-white group-hover:text-red-400 transition-colors">
-              Smart Healthcare & Emergency Response
-            </h3>
-            <p class="text-sm text-slate-400 mt-2">
-              Accident victim telemetry system with AD8232 ECG front-end, MAX30102 SpO2 & HR, body temperature probe, GPS tracking, and automated SIM800L emergency SMS dispatcher.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-            <a href="https://github.com/Engrhanifkhan/Smart-Emergency-Response-System-For-Accident-Victims" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
-              <i class="fa-brands fa-github text-base"></i> View Code
-            </a>
-            <button onclick="openBOMModal('Emergency')" class="text-xs bg-slate-800 hover:bg-slate-700 text-red-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
-              Components & Custom Build
-            </button>
-          </div>
-        </div>
-
-        <!-- Project 6: Automated Imagery -->
-        <div class="bg-slate-900 border border-slate-800 hover:border-teal-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
-          <div>
-            <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center justify-between mb-3 gap-2">
               <span class="px-2.5 py-1 rounded text-xs font-mono bg-purple-900/50 text-purple-300 border border-purple-500/30">Raspberry Pi + OpenCV</span>
-              <span class="text-xs text-slate-400">3-Axis Stepper</span>
+              <button onclick="jumpToDemo('imagery')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
             </div>
             <h3 class="text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
-              Automated Imagery & Incubation Suite
+              Automated Imagery &amp; Incubation Suite
             </h3>
             <p class="text-sm text-slate-400 mt-2">
-              Biomedical platform with 3-axis motorized tray positioning (10 petri dish capacity), automated autofocus, 7x7 tile mosaic stitching, and PID incubator temperature control.
+              Biomedical platform with multi-axis motorized tray positioning, automated camera autofocus, tile mosaic stitching, and incubator temperature profiling.
             </p>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
             <a href="https://github.com/Engrhanifkhan/automatic_imagery_unit_hardware_testing_tool" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
               <i class="fa-brands fa-github text-base"></i> View Code
             </a>
             <button onclick="openBOMModal('Imagery')" class="text-xs bg-slate-800 hover:bg-slate-700 text-purple-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
-              Components & Custom Build
+              Components &amp; Build
+            </button>
+          </div>
+        </div>
+
+        <!-- Project 9: BLDC Motor & BLHeli ESC GUI (NEW) -->
+        <div class="bg-slate-900 border border-slate-800 hover:border-sky-500/50 rounded-2xl p-6 transition-all flex flex-col justify-between group shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3 gap-2">
+              <span class="px-2.5 py-1 rounded text-xs font-mono bg-sky-900/50 text-sky-300 border border-sky-500/30">Raspberry Pi + BLHeli</span>
+              <button onclick="jumpToDemo('esc')" class="text-xs text-emerald-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-play"></i> Live Demo
+              </button>
+            </div>
+            <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">
+              BLDC Motor &amp; BLHeli ESC Control GUI
+            </h3>
+            <p class="text-sm text-slate-400 mt-2">
+              Desktop GUI for controlling a brushless DC (BLDC) motor using a Raspberry Pi and a BLHeli electronic speed controller (ESC) with PWM throttle signaling.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+            <a href="https://github.com/Engrhanifkhan/ESC_GUI" target="_blank" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center gap-1.5">
+              <i class="fa-brands fa-github text-base"></i> View Code
+            </a>
+            <button onclick="openBOMModal('ESCGUI')" class="text-xs bg-slate-800 hover:bg-slate-700 text-sky-300 px-3 py-1.5 rounded-lg border border-slate-700 transition-colors font-semibold">
+              Components &amp; Build
             </button>
           </div>
         </div>
@@ -481,38 +617,149 @@
     </div>
   </section>
 
-
   <!-- ==================== ELECTRONICS COMPONENTS & SOURCING SEARCH ==================== -->
   
 
 
-  <!-- ==================== LIVE INTERACTIVE TELEMETRY ==================== -->
+  <!-- ==================== LIVE INTERACTIVE TELEMETRY (ALL 9 PROJECTS) ==================== -->
   <section id="telemetry" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 text-center max-w-2xl mx-auto">
-        <span class="text-teal-400 font-semibold text-xs tracking-wider uppercase">Interactive Simulator</span>
-        <h2 class="text-3xl font-extrabold text-white mt-1">Live Hardware Telemetry Demonstrators</h2>
+      <div class="mb-8 text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-900/40 text-teal-300 text-xs font-semibold border border-teal-500/30 uppercase tracking-wider">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Interactive Browser Simulations
+        </span>
+        <h2 class="text-3xl font-extrabold text-white mt-3">Live Hardware Telemetry Demonstrators</h2>
         <p class="text-sm text-slate-400 mt-2">
-          Interact with simulated sensor streams and actuators demonstrating our embedded firmware logic in real-time.
+          Test the firmware logic and control dashboards of <strong class="text-white">all 9 projects</strong> directly in your browser.
+          <span class="text-slate-500"> (Simulated sensor streams — ready to link with real hardware via Firebase/MQTT when deployed.)</span>
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- Quick Jump / Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2 mb-8 text-xs font-semibold">
+        <button onclick="filterDemos('all')" data-filter="all" class="demo-pill px-3 py-1.5 rounded-full bg-teal-500 text-slate-950 transition-all">All 9 Demos</button>
+        <button onclick="filterDemos('vehicle')" data-filter="vehicle" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30 transition-all"><i class="fa-solid fa-car mr-1"></i> Vehicle GPS/GSM (FYP)</button>
+        <button onclick="filterDemos('geothermal')" data-filter="geothermal" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Geothermal</button>
+        <button onclick="filterDemos('tank')" data-filter="tank" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Water Tank</button>
+        <button onclick="filterDemos('ecg')" data-filter="ecg" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">ECG &amp; Vitals</button>
+        <button onclick="filterDemos('irrigation')" data-filter="irrigation" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Smart Irrigation</button>
+        <button onclick="filterDemos('printer')" data-filter="printer" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">3D Printer</button>
+        <button onclick="filterDemos('tft')" data-filter="tft" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">ILI9341 TFT</button>
+        <button onclick="filterDemos('imagery')" data-filter="imagery" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">Imagery Suite</button>
+        <button onclick="filterDemos('esc')" data-filter="esc" class="demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all">BLDC ESC GUI</button>
+      </div>
 
-        <!-- Simulator 1: Wireless Water Tank -->
-        <div class="glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
-              <div class="flex items-center gap-2">
-                <i class="fa-solid fa-water text-cyan-400"></i>
-                <h3 class="font-bold text-white text-base">Water Tank Level & Pump Automation (ESP-NOW)</h3>
+      <!-- ===== FLAGSHIP DEMO: GSM/GPS VEHICLE TRACKING & ACCIDENT DETECTION (FYP) ===== -->
+      <div id="demo-vehicle" data-demo="vehicle" class="demo-card glassmorphism rounded-2xl p-6 border-2 border-amber-500/40 shadow-2xl mb-8 transition-all">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-700/60 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-car-burst"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-bold text-white text-lg">GSM/GPS Vehicle Location Tracking &amp; Accident Detection</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500 text-slate-950">Final Year Project</span>
               </div>
-              <span id="tankPumpBadge" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono">PUMP: STANDBY</span>
+              <p class="text-xs text-slate-400">Arduino UNO • NEO-6M GPS • SIM800 GSM • Vibration Sensor • Engine Immobilizer Relay • Interactive Simulation</p>
+            </div>
+          </div>
+          <span id="vehStatusBadge" class="self-start md:self-center text-xs px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-mono font-bold">
+            ● TRACKING NORMAL
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Interactive Map -->
+          <div class="lg:col-span-7 space-y-3">
+            <div id="vehicleMap" class="w-full h-80 sm:h-96 rounded-xl border border-slate-700 overflow-hidden shadow-inner"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <div class="font-mono">
+                GPS: <span id="vehCoords" class="text-amber-400 font-bold">34.0151° N, 71.5249° E</span>
+              </div>
+              <a id="vehMapsLink" href="https://maps.google.com/?q=34.0151,71.5249" target="_blank" class="text-teal-400 hover:underline flex items-center gap-1 font-semibold">
+                <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
+              </a>
+            </div>
+          </div>
+
+          <!-- Controls & SMS Preview -->
+          <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+            <!-- Telemetry Metrics -->
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                <div class="text-slate-400">Vehicle Speed</div>
+                <div id="vehSpeed" class="text-xl font-bold font-mono text-cyan-400 mt-0.5">48 km/h</div>
+              </div>
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                <div class="text-slate-400">Vibration Impact</div>
+                <div id="vehImpact" class="text-xl font-bold font-mono text-emerald-400 mt-0.5">LOW (0.3g)</div>
+              </div>
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                <div>
+                  <div class="text-slate-400">Ignition</div>
+                  <div id="vehIgnition" class="font-bold font-mono text-emerald-400 mt-0.5">ON</div>
+                </div>
+                <button onclick="toggleVehIgnition()" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-700 text-slate-200">Toggle</button>
+              </div>
+              <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 flex items-center justify-between">
+                <div>
+                  <div class="text-slate-400">Door Sensor</div>
+                  <div id="vehDoor" class="font-bold font-mono text-slate-200 mt-0.5">CLOSED</div>
+                </div>
+                <button onclick="toggleVehDoor()" class="text-[11px] bg-slate-800 hover:bg-slate-700 px-2.5 py-1 rounded border border-slate-700 text-slate-200">Toggle</button>
+              </div>
             </div>
 
-            <!-- Animated Water Tank Graphic -->
+            <!-- Action Controls -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+              <button onclick="toggleVehDrive()" id="vehDriveBtn" class="bg-cyan-900/60 hover:bg-cyan-800/80 text-cyan-300 border border-cyan-500/30 py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-pause"></i> Pause Route
+              </button>
+              <button onclick="toggleVehEngineCut()" id="vehCutBtn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-power-off"></i> Immobilize Engine
+              </button>
+              <button onclick="triggerVehAccident()" class="col-span-2 bg-red-600/90 hover:bg-red-500 text-white py-2.5 px-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg shadow-red-900/30">
+                <i class="fa-solid fa-triangle-exclamation"></i> Simulate Accident (Trigger SMS Alert)
+              </button>
+              <button onclick="resetVehDemo()" class="col-span-2 bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 py-2 px-3 rounded-xl transition-all text-[11px]">
+                <i class="fa-solid fa-rotate-left mr-1"></i> Reset Normal Tracking
+              </button>
+            </div>
+
+            <!-- Simulated GSM SMS Alert Box -->
+            <div class="bg-slate-950 rounded-xl p-3.5 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-slate-300"><i class="fa-solid fa-comment-sms text-amber-400 mr-1"></i> SIM800 GSM SMS Log</span>
+                <span id="vehSmsTime" class="font-mono text-slate-500">Standby</span>
+              </div>
+              <pre id="vehSmsPreview" class="text-[11px] font-mono text-emerald-300 whitespace-pre-wrap leading-relaxed bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">SYSTEM READY.
+GPS Lock: 3D Fix (Peshawar - Charsadda Route)
+Monitoring vibration sensor, door &amp; ignition...</pre>
+              <a id="vehWaShare" href="https://wa.me/923159915537?text=Vehicle%20Tracking%20Demo%20Status:%20Tracking%20Normal%20at%2034.0151,71.5249" target="_blank" class="block text-center text-[11px] text-emerald-400 hover:underline font-semibold">
+                <i class="fa-brands fa-whatsapp mr-1"></i> Preview Alert on WhatsApp (0315-9915537)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== GRID OF THE OTHER 8 LIVE INTERACTIVE PROJECT DEMOS ===== -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Demo 2: Wireless Water Tank (Existing) -->
+        <div id="demo-tank" data-demo="tank" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-water text-cyan-400"></i>
+                <h3 class="font-bold text-white text-base">Water Tank Level &amp; Pump Automation (ESP-NOW)</h3>
+              </div>
+              <span id="tankPumpBadge" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono whitespace-nowrap">PUMP: STANDBY</span>
+            </div>
+
             <div class="flex items-center gap-6 my-6">
-              <div class="w-32 h-44 bg-slate-900 border-2 border-slate-700 rounded-xl relative overflow-hidden flex flex-col justify-end p-1 shadow-inner">
+              <div class="w-32 h-44 bg-slate-900 border-2 border-slate-700 rounded-xl relative overflow-hidden flex flex-col justify-end p-1 shadow-inner flex-shrink-0">
                 <div id="waterLevelBar" class="w-full bg-gradient-to-t from-cyan-600 to-teal-400 rounded-lg transition-all duration-300 relative" style="height: 65%;">
                   <div class="absolute inset-x-0 top-0 h-1 bg-white/40"></div>
                 </div>
@@ -524,7 +771,7 @@
               <div class="flex-1 space-y-3">
                 <div>
                   <div class="flex justify-between text-xs text-slate-400 mb-1">
-                    <span>Adjust Water Height (Simulated Sensor Distance):</span>
+                    <span>Simulated Water Height:</span>
                     <span id="sliderValueLabel" class="text-cyan-400 font-mono">65 cm</span>
                   </div>
                   <input type="range" min="0" max="100" value="65" id="tankSlider" class="w-full accent-cyan-400 cursor-pointer" oninput="updateTankSimulation(this.value)">
@@ -551,23 +798,21 @@
           </div>
         </div>
 
-        <!-- Simulator 2: Real-Time ECG & Patient Monitor -->
-        <div class="glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between">
+        <!-- Demo 3: Real-Time ECG & Patient Monitor (Existing) -->
+        <div id="demo-ecg" data-demo="ecg" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
           <div>
-            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
               <div class="flex items-center gap-2">
                 <i class="fa-solid fa-heart-pulse text-red-500"></i>
                 <h3 class="font-bold text-white text-base">Emergency Vital Signs Telemetry (AD8232 + MAX30102)</h3>
               </div>
-              <span class="text-xs px-2.5 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-mono">LIVE FEED</span>
+              <span class="text-xs px-2.5 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap">SIMULATED</span>
             </div>
 
-            <!-- ECG Canvas -->
             <div class="bg-slate-950 rounded-xl p-2 border border-slate-800 relative mb-4">
               <canvas id="ecgCanvas" width="450" height="110" class="w-full h-28 block"></canvas>
             </div>
 
-            <!-- Vital metrics cards -->
             <div class="grid grid-cols-3 gap-3">
               <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-center">
                 <div class="text-xs text-slate-400">Heart Rate</div>
@@ -592,11 +837,304 @@
           </div>
         </div>
 
+        <!-- Demo 4: Shallow Geothermal Loop Telemetry -->
+        <div id="demo-geothermal" data-demo="geothermal" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-temperature-half text-teal-400"></i>
+                <h3 class="font-bold text-white text-base">Shallow Geothermal Loop Telemetry (HGHE)</h3>
+              </div>
+              <a href="https://engrhanifkhan.github.io/shallow-geothermal-monitor/" target="_blank" class="text-xs px-2.5 py-1 rounded bg-teal-950 text-teal-300 border border-teal-500/30 hover:bg-teal-900/60 whitespace-nowrap">
+                Full Live Site <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+
+            <div class="bg-slate-950 rounded-xl p-2 border border-slate-800 mb-4 h-36">
+              <canvas id="geoChart"></canvas>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-xs mb-3">
+              <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                <div class="text-slate-400">Loop Inlet</div>
+                <div id="geoInLabel" class="font-mono font-bold text-orange-400 text-base">19.4°C</div>
+              </div>
+              <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                <div class="text-slate-400">Loop Outlet</div>
+                <div id="geoOutLabel" class="font-mono font-bold text-teal-400 text-base">14.8°C</div>
+              </div>
+              <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                <div class="text-slate-400">Est. COP</div>
+                <div id="geoCopLabel" class="font-mono font-bold text-emerald-400 text-base">4.2</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="flex justify-between text-slate-400">
+                <span>Ambient Temp: <b id="geoAmbVal" class="text-white font-mono">32°C</b></span>
+                <span>Flow Rate: <b id="geoFlowVal" class="text-white font-mono">12 L/min</b></span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <input type="range" min="5" max="45" value="32" id="geoAmbSlider" class="w-full accent-orange-400 cursor-pointer" oninput="updateGeoSim()">
+                <input type="range" min="4" max="24" value="12" id="geoFlowSlider" class="w-full accent-teal-400 cursor-pointer" oninput="updateGeoSim()">
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>4× DS18B20 OneWire Probes</span>
+            <span class="font-mono text-teal-400" id="geoDeltaLabel">ΔT: 4.6°C</span>
+          </div>
+        </div>
+
+        <!-- Demo 5: ESP32 Smart Irrigation System -->
+        <div id="demo-irrigation" data-demo="irrigation" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-seedling text-emerald-400"></i>
+                <h3 class="font-bold text-white text-base">ESP32 Smart Irrigation Controller</h3>
+              </div>
+              <span id="irrPumpBadge" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono whitespace-nowrap">PUMP: OFF</span>
+            </div>
+
+            <!-- Simulated 16x2 I2C LCD -->
+            <div class="lcd-screen rounded-xl p-3.5 text-sm leading-snug mb-4 tracking-wider">
+              <div id="irrLcdLine1">SOIL:38% T:27C  </div>
+              <div id="irrLcdLine2">AUTO DRY PUMP:ON</div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between text-slate-400 mb-1">
+                  <span>Soil Moisture (GPIO34):</span>
+                  <span id="irrSoilVal" class="text-emerald-400 font-mono font-bold">38%</span>
+                </div>
+                <input type="range" min="0" max="100" value="38" id="irrSoilSlider" class="w-full accent-emerald-400 cursor-pointer" oninput="updateIrrigationSim()">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-400 mb-1">
+                  <span>DHT Temperature (GPIO4):</span>
+                  <span id="irrTempVal" class="text-amber-400 font-mono font-bold">27°C</span>
+                </div>
+                <input type="range" min="10" max="50" value="27" id="irrTempSlider" class="w-full accent-amber-400 cursor-pointer" oninput="updateIrrigationSim()">
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <button onclick="toggleIrrMode()" id="irrModeBtn" class="bg-emerald-900/50 hover:bg-emerald-800/70 text-emerald-300 border border-emerald-500/30 py-2 rounded-lg font-semibold">Mode: AUTO</button>
+                <button onclick="toggleIrrRain()" id="irrRainBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 py-2 rounded-lg font-semibold">Rain: DRY</button>
+                <button onclick="toggleIrrManualPump()" id="irrManBtn" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 py-2 rounded-lg font-semibold">Manual Pump</button>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Auto Cutoff: Soil ≥ 60% or Rain</span>
+            <span class="font-mono text-emerald-400">GPIO26 Relay</span>
+          </div>
+        </div>
+
+        <!-- Demo 6: ESP32 3D Printer Enclosure Controller -->
+        <div id="demo-printer" data-demo="printer" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-fire-flame-curved text-orange-400"></i>
+                <h3 class="font-bold text-white text-base">ESP32 3D Printer Enclosure Controller</h3>
+              </div>
+              <span id="prtSafetyBadge" class="text-xs px-2.5 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap">SAFE</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-xs mb-4">
+              <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
+                <div class="text-slate-400">Chamber (S1)</div>
+                <div id="prtChamberVal" class="text-lg font-bold font-mono text-orange-400">42°C</div>
+                <div id="prtSsr1" class="text-[10px] font-mono text-emerald-400 mt-0.5">SSR1: ON</div>
+              </div>
+              <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
+                <div class="text-slate-400">Aux Zone (S2)</div>
+                <div id="prtZone2Val" class="text-lg font-bold font-mono text-amber-400">38°C</div>
+                <div id="prtSsr2" class="text-[10px] font-mono text-emerald-400 mt-0.5">SSR2: ON</div>
+              </div>
+              <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
+                <div class="text-slate-400">Ambient (S3)</div>
+                <div id="prtAmbVal" class="text-lg font-bold font-mono text-cyan-400">24°C</div>
+                <div class="text-[10px] font-mono text-slate-500 mt-0.5">REF</div>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between text-slate-400 mb-1">
+                  <span>Target Chamber Setpoint:</span>
+                  <span id="prtTargetVal" class="text-orange-400 font-mono font-bold">50°C</span>
+                </div>
+                <input type="range" min="25" max="75" value="50" id="prtTargetSlider" class="w-full accent-orange-400 cursor-pointer" oninput="updatePrinterSim()">
+              </div>
+              <div>
+                <div class="flex justify-between text-slate-400 mb-1">
+                  <span>Simulated Sensor Temp:</span>
+                  <span id="prtCurVal" class="text-white font-mono font-bold">42°C</span>
+                </div>
+                <input type="range" min="20" max="90" value="42" id="prtCurSlider" class="w-full accent-amber-400 cursor-pointer" oninput="updatePrinterSim()">
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Thermal Runaway Cutoff: ≥ 80°C</span>
+            <button onclick="document.getElementById('prtCurSlider').value=84; updatePrinterSim();" class="bg-red-900/50 hover:bg-red-800/70 text-red-300 border border-red-500/30 px-2.5 py-1 rounded-lg font-semibold">
+              Test Overheat Cutoff
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo 7: ESP32 ILI9341 320x240 SPI TFT Display -->
+        <div id="demo-tft" data-demo="tft" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-display text-blue-400"></i>
+                <h3 class="font-bold text-white text-base">ESP32 ILI9341 320×240 SPI TFT Preview</h3>
+              </div>
+              <span id="tftRegBadge" class="text-xs px-2.5 py-1 rounded bg-blue-950 text-blue-300 border border-blue-500/30 font-mono whitespace-nowrap">MADCTL: 0x28</span>
+            </div>
+
+            <!-- Virtual TFT Screen -->
+            <div class="tft-screen rounded-xl p-4 mb-4 font-mono text-xs overflow-hidden">
+              <div id="tftContent" class="transition-transform duration-300 space-y-2.5">
+                <div class="flex justify-between items-center border-b border-blue-500/40 pb-1.5 text-cyan-300 font-bold">
+                  <span id="tftHeader">ESP32 TELEMETRY OS</span>
+                  <span class="text-emerald-400">VSPI 40MHz</span>
+                </div>
+                <div id="tftBody" class="grid grid-cols-2 gap-2 py-1">
+                  <div class="bg-blue-950/60 p-2 rounded border border-blue-500/30">
+                    <div class="text-[10px] text-slate-400">CPU FREQ</div>
+                    <div class="text-base font-bold text-white">240 MHz</div>
+                  </div>
+                  <div class="bg-emerald-950/50 p-2 rounded border border-emerald-500/30">
+                    <div class="text-[10px] text-slate-400">HEAP FREE</div>
+                    <div class="text-base font-bold text-emerald-400">218 KB</div>
+                  </div>
+                  <div class="bg-amber-950/40 p-2 rounded border border-amber-500/30 col-span-2 flex justify-between">
+                    <span class="text-slate-300">FRAME RATE BENCH:</span>
+                    <span class="text-amber-300 font-bold">42.6 FPS</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="setTftScreen('telemetry')" class="bg-blue-900/50 hover:bg-blue-800/70 text-blue-200 px-3 py-1.5 rounded-lg border border-blue-500/30 font-semibold">Telemetry Screen</button>
+              <button onclick="setTftScreen('bars')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 font-semibold">Color Bar Test</button>
+              <button onclick="toggleTftMirror()" id="tftMirrorBtn" class="bg-emerald-900/50 hover:bg-emerald-800/70 text-emerald-300 px-3 py-1.5 rounded-lg border border-emerald-500/30 font-semibold ml-auto">
+                Mirror Fix: ON (0x28)
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Toggle to see the MADCTL 0x36 mirror issue vs fix</span>
+            <span class="font-mono text-blue-400">ILI9341 RGB565</span>
+          </div>
+        </div>
+
+        <!-- Demo 8: Automated Imagery & Incubation Suite -->
+        <div id="demo-imagery" data-demo="imagery" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-camera-rotate text-purple-400"></i>
+                <h3 class="font-bold text-white text-base">Automated Imagery &amp; Incubation Suite</h3>
+              </div>
+              <span id="imgStatusBadge" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono whitespace-nowrap">IDLE</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center mb-4">
+              <!-- 7x7 Mosaic Tile Grid -->
+              <div>
+                <div class="text-[11px] text-slate-400 mb-1.5 flex justify-between">
+                  <span>Mosaic Scan Grid</span>
+                  <span id="imgProgress" class="font-mono text-purple-300">0 / 49 tiles</span>
+                </div>
+                <div id="mosaicGrid" class="grid grid-cols-7 gap-1 bg-slate-950 p-2 rounded-xl border border-slate-800"></div>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                  <div class="text-slate-400">Stage Position (X, Y, Z)</div>
+                  <div id="imgCoords" class="font-mono font-bold text-purple-300 text-sm mt-0.5">0.0, 0.0, 12.4 mm</div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-400 mb-1">
+                    <span>Incubator Target:</span>
+                    <span id="imgTempVal" class="font-mono text-amber-400 font-bold">37°C</span>
+                  </div>
+                  <input type="range" min="20" max="55" value="37" class="w-full accent-purple-400 cursor-pointer" oninput="document.getElementById('imgTempVal').innerText = this.value + '°C'">
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="startMosaicScan()" class="flex-1 bg-purple-600/90 hover:bg-purple-500 text-white py-2 rounded-lg font-bold">
+                    <i class="fa-solid fa-play mr-1"></i> Run Scan
+                  </button>
+                  <button onclick="resetMosaicScan()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-lg border border-slate-700 font-semibold">Reset</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Raspberry Pi • Multi-Axis Motorized Tray</span>
+            <span class="font-mono text-purple-400">Autofocus + Stitching</span>
+          </div>
+        </div>
+
+        <!-- Demo 9: BLDC Motor & BLHeli ESC Control GUI -->
+        <div id="demo-esc" data-demo="esc" class="demo-card glassmorphism rounded-2xl p-6 border border-slate-800 flex flex-col justify-between transition-all">
+          <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-4 gap-2">
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-fan text-sky-400"></i>
+                <h3 class="font-bold text-white text-base">BLDC Motor &amp; BLHeli ESC Control GUI</h3>
+              </div>
+              <span id="escArmBadge" class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono whitespace-nowrap">DISARMED</span>
+            </div>
+
+            <div class="flex items-center gap-6 my-4">
+              <!-- Spinning BLDC indicator -->
+              <div class="w-24 h-24 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center flex-shrink-0 shadow-inner">
+                <i id="escPropIcon" class="fa-solid fa-fan text-5xl text-sky-400"></i>
+              </div>
+
+              <div class="flex-1 space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                    <div class="text-slate-400">Throttle</div>
+                    <div id="escThrottleLabel" class="font-mono font-bold text-sky-400 text-lg">0%</div>
+                  </div>
+                  <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
+                    <div class="text-slate-400">ESC PWM Pulse</div>
+                    <div id="escPwmLabel" class="font-mono font-bold text-emerald-400 text-lg">1000 µs</div>
+                  </div>
+                </div>
+                <div>
+                  <input type="range" min="0" max="100" value="0" id="escSlider" disabled class="w-full accent-sky-400 cursor-pointer disabled:opacity-40" oninput="updateEscSim(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-2 text-xs font-bold">
+              <button onclick="toggleEscArm()" id="escArmBtn" class="flex-1 bg-sky-600/90 hover:bg-sky-500 text-white py-2 rounded-lg transition-all">
+                <i class="fa-solid fa-shield mr-1"></i> ARM ESC
+              </button>
+              <button onclick="emergencyStopEsc()" class="flex-1 bg-red-600/90 hover:bg-red-500 text-white py-2 rounded-lg transition-all">
+                <i class="fa-solid fa-hand mr-1"></i> E-STOP (1000 µs)
+              </button>
+            </div>
+          </div>
+          <div class="pt-3 mt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+            <span>Raspberry Pi Desktop GUI • BLHeli ESC</span>
+            <span class="font-mono text-sky-400">PWM: 1000–2000 µs</span>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  
   <!-- ==================== ENGINEERING SERVICES & QUOTATIONS ==================== -->
   <section id="services" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -936,6 +1474,40 @@
           'TFT Real-Time Patient Monitor Display + Automated Emergency SMS Alerts'
         ]
       },
+      'VehicleFYP': {
+        title: 'GSM/GPS-Based Vehicle Location Tracking System with Accident Detection (Final Year Project)',
+        items: [
+          'Arduino UNO Microcontroller Board',
+          'NEO-6M GPS Receiver Module',
+          'SIM800 GSM Cellular Module',
+          'Vibration Sensor Module (Accident Impact Detection)',
+          'Relay Module (Remote Engine Immobilization)',
+          'Ignition Switch & Door Monitoring Inputs',
+          'Battery Power Supply & Wiring Harness',
+          'Arduino Firmware (TinyGPS & SoftwareSerial Libraries) + Google Maps SMS Link Integration'
+        ]
+      },
+      'Irrigation': {
+        title: 'ESP32 Smart Irrigation System',
+        items: [
+          'ESP32-WROOM-32 Microcontroller Board',
+          'Soil Moisture Sensor (GPIO34) with Flash Calibration (Dry/Wet Points)',
+          'DHT Temperature & Humidity Sensor (GPIO4)',
+          'Rain Sensor Interlock Module (GPIO27)',
+          '16×2 I2C Character LCD Display',
+          'Relay Module (GPIO26) Controlling Water Pump',
+          'Modular AUTO / MANUAL Firmware + Blynk IoT App & Serial Monitor Dashboard'
+        ]
+      },
+      'ESCGUI': {
+        title: 'BLDC Motor & BLHeli ESC Desktop Control GUI',
+        items: [
+          'Raspberry Pi Single Board Computer',
+          'BLHeli Electronic Speed Controller (ESC)',
+          'Brushless DC (BLDC) Motor',
+          'Desktop GUI Software for Safe ESC Arming & PWM Throttle Control'
+        ]
+      },
       'Imagery': {
         title: 'Biomedical Automated Imagery & Incubation Suite',
         items: [
@@ -969,6 +1541,488 @@
     function closeBOMModal() {
       document.getElementById('bomModal').classList.add('hidden');
     }
+
+    // 3b. Demo Filtering & Jump-to-Demo Navigation
+    function filterDemos(filter) {
+      const cards = document.querySelectorAll('.demo-card');
+      const pills = document.querySelectorAll('.demo-pill');
+
+      cards.forEach(card => {
+        card.classList.remove('demo-highlight');
+        if (filter === 'all' || card.dataset.demo === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      pills.forEach(pill => {
+        if (pill.dataset.filter === filter) {
+          pill.className = 'demo-pill px-3 py-1.5 rounded-full bg-teal-500 text-slate-950 transition-all';
+        } else if (pill.dataset.filter === 'vehicle') {
+          pill.className = 'demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30 transition-all';
+        } else {
+          pill.className = 'demo-pill px-3 py-1.5 rounded-full bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 transition-all';
+        }
+      });
+
+      if (vehicleMap && (filter === 'all' || filter === 'vehicle')) {
+        setTimeout(() => vehicleMap.invalidateSize(), 150);
+      }
+    }
+
+    function jumpToDemo(demoKey) {
+      filterDemos('all');
+      const el = document.getElementById('demo-' + demoKey);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.add('demo-highlight');
+      setTimeout(() => el.classList.remove('demo-highlight'), 2400);
+      if (demoKey === 'vehicle' && vehicleMap) {
+        setTimeout(() => vehicleMap.invalidateSize(), 350);
+      }
+    }
+
+    // 3c. FLAGSHIP: GSM/GPS Vehicle Location Tracking & Accident Detection (FYP)
+    const VEH_ROUTE = [
+      [34.0151, 71.5249], [34.0225, 71.5450], [34.0310, 71.5680],
+      [34.0450, 71.5920], [34.0610, 71.6150], [34.0820, 71.6380],
+      [34.1040, 71.6620], [34.1260, 71.6880], [34.1480, 71.7180],
+      [34.1500, 71.7400]
+    ];
+    let vehIdx = 0;
+    let vehDriving = true;
+    let vehEngineCut = false;
+    let vehIgnitionOn = true;
+    let vehDoorOpen = false;
+    let vehAccident = false;
+    let vehicleMap = null;
+    let vehicleMarker = null;
+
+    function initVehicleMap() {
+      const mapEl = document.getElementById('vehicleMap');
+      if (!mapEl || typeof L === 'undefined') return;
+
+      vehicleMap = L.map('vehicleMap', { zoomControl: true }).setView(VEH_ROUTE[0], 11);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 18
+      }).addTo(vehicleMap);
+
+      L.polyline(VEH_ROUTE, { color: '#14b8a6', weight: 3, opacity: 0.7, dashArray: '6 6' }).addTo(vehicleMap);
+
+      const icon = L.divIcon({
+        className: '',
+        html: '<div id="vehPin" style="width:20px;height:20px;border-radius:50%;background:#f59e0b;border:3px solid #fff;box-shadow:0 0 14px rgba(245,158,11,0.9);"></div>',
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+      vehicleMarker = L.marker(VEH_ROUTE[0], { icon }).addTo(vehicleMap);
+    }
+
+    function updateVehReadouts() {
+      const [lat, lng] = VEH_ROUTE[vehIdx];
+      const latS = lat.toFixed(4);
+      const lngS = lng.toFixed(4);
+      const coordsEl = document.getElementById('vehCoords');
+      const heroEl = document.getElementById('heroVehicleStatus');
+      const mapsLink = document.getElementById('vehMapsLink');
+      const waLink = document.getElementById('vehWaShare');
+      const badge = document.getElementById('vehStatusBadge');
+      const speedEl = document.getElementById('vehSpeed');
+      const pin = document.getElementById('vehPin');
+
+      if (coordsEl) coordsEl.innerText = latS + '° N, ' + lngS + '° E';
+      if (mapsLink) mapsLink.href = 'https://maps.google.com/?q=' + latS + ',' + lngS;
+      if (vehicleMarker) vehicleMarker.setLatLng([lat, lng]);
+
+      if (vehAccident) {
+        badge.innerText = '⚠ ACCIDENT DETECTED';
+        badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-red-950 text-red-400 border border-red-500/60 font-mono font-bold animate-pulse';
+        speedEl.innerText = '0 km/h';
+        if (heroEl) heroEl.innerText = 'ALERT | ' + latS + '°N, ' + lngS + '°E';
+        if (pin) { pin.style.background = '#ef4444'; pin.style.boxShadow = '0 0 20px rgba(239,68,68,1)'; }
+      } else if (vehEngineCut) {
+        badge.innerText = '■ ENGINE IMMOBILIZED';
+        badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-amber-950 text-amber-300 border border-amber-500/50 font-mono font-bold';
+        speedEl.innerText = '0 km/h';
+        if (heroEl) heroEl.innerText = 'IMMOBILIZED | ' + latS + '°N, ' + lngS + '°E';
+        if (pin) { pin.style.background = '#64748b'; pin.style.boxShadow = '0 0 10px rgba(100,116,139,0.8)'; }
+      } else if (!vehIgnitionOn || !vehDriving) {
+        badge.innerText = '● PARKED / PAUSED';
+        badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-600 font-mono font-bold';
+        speedEl.innerText = '0 km/h';
+        if (heroEl) heroEl.innerText = 'PARKED | ' + latS + '°N, ' + lngS + '°E';
+        if (pin) { pin.style.background = '#38bdf8'; pin.style.boxShadow = '0 0 12px rgba(56,189,248,0.8)'; }
+      } else {
+        const spd = 42 + Math.floor(Math.random() * 18);
+        badge.innerText = '● TRACKING NORMAL';
+        badge.className = 'self-start md:self-center text-xs px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-mono font-bold';
+        speedEl.innerText = spd + ' km/h';
+        if (heroEl) heroEl.innerText = 'TRACKING | ' + latS + '°N, ' + lngS + '°E';
+        if (pin) { pin.style.background = '#f59e0b'; pin.style.boxShadow = '0 0 14px rgba(245,158,11,0.9)'; }
+      }
+
+      if (waLink) {
+        const statusTxt = vehAccident ? 'ACCIDENT ALERT' : (vehEngineCut ? 'Engine Immobilized' : 'Tracking Normal');
+        waLink.href = 'https://wa.me/923159915537?text=' + encodeURIComponent(
+          'Vehicle Tracking Demo: ' + statusTxt + '\nLocation: https://maps.google.com/?q=' + latS + ',' + lngS
+        );
+      }
+    }
+
+    function setVehSms(text, tag) {
+      document.getElementById('vehSmsPreview').innerText = text;
+      document.getElementById('vehSmsTime').innerText = tag;
+    }
+
+    function toggleVehDrive() {
+      if (vehAccident || vehEngineCut) return;
+      vehDriving = !vehDriving;
+      document.getElementById('vehDriveBtn').innerHTML = vehDriving
+        ? '<i class="fa-solid fa-pause"></i> Pause Route'
+        : '<i class="fa-solid fa-play"></i> Resume Route';
+      updateVehReadouts();
+    }
+
+    function toggleVehEngineCut() {
+      vehEngineCut = !vehEngineCut;
+      const btn = document.getElementById('vehCutBtn');
+      const [lat, lng] = VEH_ROUTE[vehIdx];
+      if (vehEngineCut) {
+        btn.innerHTML = '<i class="fa-solid fa-key"></i> Restore Engine';
+        setVehSms('SMS CMD: #STOP -> RELAY CUT\nEngine immobilized remotely!\nLocation: https://maps.google.com/?q=' + lat.toFixed(4) + ',' + lng.toFixed(4), 'Relay Cutoff');
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-power-off"></i> Immobilize Engine';
+        setVehSms('SMS CMD: #START -> RELAY ON\nEngine power restored.', 'Restored');
+      }
+      updateVehReadouts();
+    }
+
+    function toggleVehIgnition() {
+      vehIgnitionOn = !vehIgnitionOn;
+      const el = document.getElementById('vehIgnition');
+      el.innerText = vehIgnitionOn ? 'ON' : 'OFF';
+      el.className = 'font-bold font-mono mt-0.5 ' + (vehIgnitionOn ? 'text-emerald-400' : 'text-slate-400');
+      updateVehReadouts();
+    }
+
+    function toggleVehDoor() {
+      vehDoorOpen = !vehDoorOpen;
+      const el = document.getElementById('vehDoor');
+      el.innerText = vehDoorOpen ? 'OPEN!' : 'CLOSED';
+      el.className = 'font-bold font-mono mt-0.5 ' + (vehDoorOpen ? 'text-amber-400' : 'text-slate-200');
+      if (vehDoorOpen) {
+        const [lat, lng] = VEH_ROUTE[vehIdx];
+        setVehSms('SECURITY ALERT: Vehicle door opened!\nIgnition: ' + (vehIgnitionOn ? 'ON' : 'OFF') + '\nMap: https://maps.google.com/?q=' + lat.toFixed(4) + ',' + lng.toFixed(4), 'Door Alert');
+      }
+    }
+
+    function triggerVehAccident() {
+      vehAccident = true;
+      vehDriving = false;
+      const [lat, lng] = VEH_ROUTE[vehIdx];
+      document.getElementById('vehImpact').innerText = 'HIGH (6.8g)';
+      document.getElementById('vehImpact').className = 'text-xl font-bold font-mono text-red-400 mt-0.5';
+      setVehSms(
+        '🚨 EMERGENCY: ACCIDENT DETECTED!\nVibration sensor triggered impact alert.\nGoogle Maps Location:\nhttps://maps.google.com/?q=' + lat.toFixed(4) + ',' + lng.toFixed(4) + '\nAlert sent via SIM800 GSM.',
+        'SMS SENT!'
+      );
+      if (vehicleMap) vehicleMap.panTo([lat, lng]);
+      updateVehReadouts();
+    }
+
+    function resetVehDemo() {
+      vehAccident = false;
+      vehEngineCut = false;
+      vehDriving = true;
+      vehIgnitionOn = true;
+      vehDoorOpen = false;
+      document.getElementById('vehImpact').innerText = 'LOW (0.3g)';
+      document.getElementById('vehImpact').className = 'text-xl font-bold font-mono text-emerald-400 mt-0.5';
+      document.getElementById('vehIgnition').innerText = 'ON';
+      document.getElementById('vehIgnition').className = 'font-bold font-mono text-emerald-400 mt-0.5';
+      document.getElementById('vehDoor').innerText = 'CLOSED';
+      document.getElementById('vehDoor').className = 'font-bold font-mono text-slate-200 mt-0.5';
+      document.getElementById('vehDriveBtn').innerHTML = '<i class="fa-solid fa-pause"></i> Pause Route';
+      document.getElementById('vehCutBtn').innerHTML = '<i class="fa-solid fa-power-off"></i> Immobilize Engine';
+      setVehSms('SYSTEM READY.\nGPS Lock: 3D Fix (Peshawar - Charsadda Route)\nMonitoring vibration sensor, door & ignition...', 'Standby');
+      updateVehReadouts();
+    }
+
+    setInterval(() => {
+      if (vehDriving && !vehEngineCut && !vehAccident && vehIgnitionOn) {
+        vehIdx = (vehIdx + 1) % VEH_ROUTE.length;
+        updateVehReadouts();
+      }
+    }, 2400);
+
+    // 3d. Shallow Geothermal Chart & Simulator
+    let geoChart = null;
+    function initGeoChart() {
+      const el = document.getElementById('geoChart');
+      if (!el || typeof Chart === 'undefined') return;
+      geoChart = new Chart(el, {
+        type: 'line',
+        data: {
+          labels: ['T-5', 'T-4', 'T-3', 'T-2', 'T-1', 'Now'],
+          datasets: [
+            { label: 'Inlet °C', data: [19.1, 19.3, 19.2, 19.5, 19.3, 19.4], borderColor: '#fb923c', tension: 0.35, pointRadius: 2 },
+            { label: 'Outlet °C', data: [14.7, 14.9, 14.8, 15.0, 14.8, 14.8], borderColor: '#14b8a6', tension: 0.35, pointRadius: 2 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#94a3b8', font: { size: 10 } } } },
+          scales: {
+            x: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.08)' } },
+            y: { ticks: { color: '#64748b', font: { size: 9 } }, grid: { color: 'rgba(148,163,184,0.08)' } }
+          }
+        }
+      });
+    }
+
+    function updateGeoSim() {
+      const amb = parseFloat(document.getElementById('geoAmbSlider').value);
+      const flow = parseFloat(document.getElementById('geoFlowSlider').value);
+      const inlet = +(12 + amb * 0.23).toFixed(1);
+      const delta = +Math.max(1.8, (amb - 10) * 0.22 * (12 / flow)).toFixed(1);
+      const outlet = +(inlet - delta).toFixed(1);
+      const cop = +(Math.min(5.2, Math.max(2.6, 2.7 + delta * 0.32))).toFixed(1);
+
+      document.getElementById('geoAmbVal').innerText = amb + '°C';
+      document.getElementById('geoFlowVal').innerText = flow + ' L/min';
+      document.getElementById('geoInLabel').innerText = inlet + '°C';
+      document.getElementById('geoOutLabel').innerText = outlet + '°C';
+      document.getElementById('geoCopLabel').innerText = cop;
+      document.getElementById('geoDeltaLabel').innerText = 'ΔT: ' + delta + '°C';
+
+      if (geoChart) {
+        geoChart.data.datasets[0].data.shift();
+        geoChart.data.datasets[0].data.push(inlet);
+        geoChart.data.datasets[1].data.shift();
+        geoChart.data.datasets[1].data.push(outlet);
+        geoChart.update('none');
+      }
+    }
+
+    // 3e. ESP32 Smart Irrigation Simulator
+    let irrAuto = true;
+    let irrRain = false;
+    let irrManualPump = false;
+
+    function updateIrrigationSim() {
+      const soil = parseInt(document.getElementById('irrSoilSlider').value);
+      const temp = parseInt(document.getElementById('irrTempSlider').value);
+      document.getElementById('irrSoilVal').innerText = soil + '%';
+      document.getElementById('irrTempVal').innerText = temp + '°C';
+
+      let pumpOn = false;
+      if (irrRain) {
+        pumpOn = false;
+      } else if (soil >= 60) {
+        pumpOn = false;
+        irrManualPump = false;
+      } else if (irrAuto) {
+        pumpOn = soil < 45;
+      } else {
+        pumpOn = irrManualPump;
+      }
+
+      const modeTxt = irrAuto ? 'AUTO' : 'MANU';
+      const wetTxt = irrRain ? 'RAIN' : (soil < 45 ? 'DRY ' : 'OK  ');
+      document.getElementById('irrLcdLine1').innerText = 'SOIL:' + String(soil).padStart(2, ' ') + '% T:' + temp + 'C';
+      document.getElementById('irrLcdLine2').innerText = modeTxt + ' ' + wetTxt + ' PUMP:' + (pumpOn ? 'ON ' : 'OFF');
+
+      const badge = document.getElementById('irrPumpBadge');
+      badge.innerText = pumpOn ? 'PUMP: ON' : (irrRain ? 'BLOCKED: RAIN' : 'PUMP: OFF');
+      badge.className = 'text-xs px-2.5 py-1 rounded font-mono whitespace-nowrap ' + (
+        pumpOn ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40' :
+        (irrRain ? 'bg-cyan-950 text-cyan-300 border border-cyan-500/30' : 'bg-slate-800 text-slate-300')
+      );
+    }
+
+    function toggleIrrMode() {
+      irrAuto = !irrAuto;
+      document.getElementById('irrModeBtn').innerText = 'Mode: ' + (irrAuto ? 'AUTO' : 'MANUAL');
+      updateIrrigationSim();
+    }
+
+    function toggleIrrRain() {
+      irrRain = !irrRain;
+      const btn = document.getElementById('irrRainBtn');
+      btn.innerText = 'Rain: ' + (irrRain ? 'WET' : 'DRY');
+      btn.className = irrRain
+        ? 'bg-cyan-900/60 text-cyan-300 border border-cyan-500/40 py-2 rounded-lg font-semibold'
+        : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 py-2 rounded-lg font-semibold';
+      updateIrrigationSim();
+    }
+
+    function toggleIrrManualPump() {
+      irrAuto = false;
+      document.getElementById('irrModeBtn').innerText = 'Mode: MANUAL';
+      irrManualPump = !irrManualPump;
+      updateIrrigationSim();
+    }
+
+    // 3f. ESP32 3D Printer Enclosure Controller Simulator
+    function updatePrinterSim() {
+      const target = parseInt(document.getElementById('prtTargetSlider').value);
+      const cur = parseInt(document.getElementById('prtCurSlider').value);
+      const runaway = cur >= 80;
+
+      document.getElementById('prtTargetVal').innerText = target + '°C';
+      document.getElementById('prtCurVal').innerText = cur + '°C';
+      document.getElementById('prtChamberVal').innerText = cur + '°C';
+      document.getElementById('prtZone2Val').innerText = Math.max(20, cur - 4) + '°C';
+
+      const ssr1On = !runaway && cur < target;
+      const ssr2On = !runaway && (cur - 4) < target;
+      document.getElementById('prtSsr1').innerText = 'SSR1: ' + (ssr1On ? 'ON' : 'OFF');
+      document.getElementById('prtSsr1').className = 'text-[10px] font-mono mt-0.5 ' + (ssr1On ? 'text-emerald-400' : 'text-slate-500');
+      document.getElementById('prtSsr2').innerText = 'SSR2: ' + (ssr2On ? 'ON' : 'OFF');
+      document.getElementById('prtSsr2').className = 'text-[10px] font-mono mt-0.5 ' + (ssr2On ? 'text-emerald-400' : 'text-slate-500');
+
+      const badge = document.getElementById('prtSafetyBadge');
+      if (runaway) {
+        badge.innerText = 'RUNAWAY CUTOFF';
+        badge.className = 'text-xs px-2.5 py-1 rounded bg-red-950 text-red-400 border border-red-500/50 font-mono whitespace-nowrap animate-pulse';
+      } else {
+        badge.innerText = ssr1On ? 'HEATING' : 'AT TARGET';
+        badge.className = 'text-xs px-2.5 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30 font-mono whitespace-nowrap';
+      }
+    }
+
+    // 3g. ILI9341 TFT Screen Simulator (with MADCTL mirror fix toggle)
+    let tftMirrored = false;
+    function toggleTftMirror() {
+      tftMirrored = !tftMirrored;
+      const el = document.getElementById('tftContent');
+      const btn = document.getElementById('tftMirrorBtn');
+      const badge = document.getElementById('tftRegBadge');
+      el.classList.toggle('tft-mirrored', tftMirrored);
+      btn.innerText = tftMirrored ? 'Mirror Bug: ON (0x36)' : 'Mirror Fix: ON (0x28)';
+      btn.className = tftMirrored
+        ? 'bg-red-900/50 hover:bg-red-800/70 text-red-300 px-3 py-1.5 rounded-lg border border-red-500/30 font-semibold ml-auto'
+        : 'bg-emerald-900/50 hover:bg-emerald-800/70 text-emerald-300 px-3 py-1.5 rounded-lg border border-emerald-500/30 font-semibold ml-auto';
+      badge.innerText = tftMirrored ? 'MADCTL: 0x36 (Mirrored)' : 'MADCTL: 0x28';
+    }
+
+    function setTftScreen(mode) {
+      const body = document.getElementById('tftBody');
+      if (mode === 'bars') {
+        body.innerHTML =
+          '<div class="col-span-2 grid grid-cols-6 gap-1 h-20 rounded overflow-hidden">' +
+          '<div class="bg-red-500"></div><div class="bg-orange-400"></div><div class="bg-yellow-400"></div>' +
+          '<div class="bg-emerald-500"></div><div class="bg-cyan-400"></div><div class="bg-blue-600"></div></div>' +
+          '<div class="col-span-2 text-center text-slate-300 text-[11px]">RGB565 Color Calibration Bars</div>';
+      } else {
+        body.innerHTML =
+          '<div class="bg-blue-950/60 p-2 rounded border border-blue-500/30"><div class="text-[10px] text-slate-400">CPU FREQ</div><div class="text-base font-bold text-white">240 MHz</div></div>' +
+          '<div class="bg-emerald-950/50 p-2 rounded border border-emerald-500/30"><div class="text-[10px] text-slate-400">HEAP FREE</div><div class="text-base font-bold text-emerald-400">218 KB</div></div>' +
+          '<div class="bg-amber-950/40 p-2 rounded border border-amber-500/30 col-span-2 flex justify-between"><span class="text-slate-300">FRAME RATE BENCH:</span><span class="text-amber-300 font-bold">42.6 FPS</span></div>';
+      }
+    }
+
+    // 3h. Automated Imagery 7x7 Mosaic Scan Simulator
+    let scanTimer = null;
+    let scanIdx = 0;
+    function buildMosaicGrid() {
+      const grid = document.getElementById('mosaicGrid');
+      if (!grid) return;
+      let cells = '';
+      for (let i = 0; i < 49; i++) {
+        cells += '<div id="tile_' + i + '" class="h-4 rounded-sm bg-slate-800 transition-colors"></div>';
+      }
+      grid.innerHTML = cells;
+    }
+
+    function startMosaicScan() {
+      if (scanTimer) return;
+      if (scanIdx >= 49) resetMosaicScan();
+      document.getElementById('imgStatusBadge').innerText = 'SCANNING';
+      document.getElementById('imgStatusBadge').className = 'text-xs px-2.5 py-1 rounded bg-purple-950 text-purple-300 border border-purple-500/40 font-mono whitespace-nowrap animate-pulse';
+      scanTimer = setInterval(() => {
+        if (scanIdx >= 49) {
+          clearInterval(scanTimer);
+          scanTimer = null;
+          document.getElementById('imgStatusBadge').innerText = 'STITCHED';
+          document.getElementById('imgStatusBadge').className = 'text-xs px-2.5 py-1 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-mono whitespace-nowrap';
+          return;
+        }
+        const tile = document.getElementById('tile_' + scanIdx);
+        if (tile) tile.className = 'h-4 rounded-sm bg-gradient-to-br from-purple-500 to-teal-400 transition-colors';
+        const r = Math.floor(scanIdx / 7);
+        const c = scanIdx % 7;
+        document.getElementById('imgCoords').innerText = (c * 12.5).toFixed(1) + ', ' + (r * 12.5).toFixed(1) + ', 12.4 mm';
+        scanIdx++;
+        document.getElementById('imgProgress').innerText = scanIdx + ' / 49 tiles';
+      }, 90);
+    }
+
+    function resetMosaicScan() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      scanIdx = 0;
+      buildMosaicGrid();
+      document.getElementById('imgProgress').innerText = '0 / 49 tiles';
+      document.getElementById('imgCoords').innerText = '0.0, 0.0, 12.4 mm';
+      document.getElementById('imgStatusBadge').innerText = 'IDLE';
+      document.getElementById('imgStatusBadge').className = 'text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono whitespace-nowrap';
+    }
+
+    // 3i. BLDC Motor & BLHeli ESC Control GUI Simulator
+    let escArmed = false;
+    function toggleEscArm() {
+      escArmed = !escArmed;
+      const slider = document.getElementById('escSlider');
+      const badge = document.getElementById('escArmBadge');
+      const btn = document.getElementById('escArmBtn');
+      slider.disabled = !escArmed;
+      if (!escArmed) {
+        slider.value = 0;
+        updateEscSim(0);
+      }
+      badge.innerText = escArmed ? 'ARMED' : 'DISARMED';
+      badge.className = 'text-xs px-2.5 py-1 rounded font-mono whitespace-nowrap ' + (
+        escArmed ? 'bg-amber-950 text-amber-300 border border-amber-500/40' : 'bg-slate-800 text-slate-300'
+      );
+      btn.innerHTML = escArmed ? '<i class="fa-solid fa-lock mr-1"></i> DISARM' : '<i class="fa-solid fa-shield mr-1"></i> ARM ESC';
+    }
+
+    function updateEscSim(val) {
+      const pct = parseInt(val) || 0;
+      const pwm = 1000 + pct * 10;
+      document.getElementById('escThrottleLabel').innerText = pct + '%';
+      document.getElementById('escPwmLabel').innerText = pwm + ' µs';
+      const icon = document.getElementById('escPropIcon');
+      if (pct > 0 && escArmed) {
+        const dur = Math.max(0.12, 1.8 - pct * 0.016).toFixed(2);
+        icon.style.animation = 'spin ' + dur + 's linear infinite';
+      } else {
+        icon.style.animation = 'none';
+      }
+    }
+
+    function emergencyStopEsc() {
+      escArmed = false;
+      const slider = document.getElementById('escSlider');
+      slider.value = 0;
+      slider.disabled = true;
+      updateEscSim(0);
+      document.getElementById('escArmBadge').innerText = 'E-STOPPED';
+      document.getElementById('escArmBadge').className = 'text-xs px-2.5 py-1 rounded bg-red-950 text-red-400 border border-red-500/40 font-mono whitespace-nowrap';
+      document.getElementById('escArmBtn').innerHTML = '<i class="fa-solid fa-shield mr-1"></i> ARM ESC';
+    }
+
+    // Initialize all interactive demos on load
+    document.addEventListener('DOMContentLoaded', function() {
+      initVehicleMap();
+      initGeoChart();
+      updateIrrigationSim();
+      updatePrinterSim();
+      buildMosaicGrid();
+      updateVehReadouts();
+    });
 
     // 4. Quotation Form
     function submitQuotation(e) {
