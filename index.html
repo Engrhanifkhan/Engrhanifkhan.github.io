@@ -675,7 +675,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div class="flex items-center gap-1.5">
                 <span class="px-2 py-1 rounded bg-blue-950 text-blue-300 border border-blue-500/30 font-semibold">
-                  <i class="fa-solid fa-route mr-1"></i> Peshawar GT Road ↔ Charsadda (31.8 km)
+                  <i class="fa-solid fa-route mr-1"></i> Peshawar GT Rd → Sardaryab → Choti Pul → Old Bazar (33.4 km)
                 </span>
               </div>
               <div class="flex items-center gap-1">
@@ -693,7 +693,7 @@
                 <a id="vehMapsLink" href="https://www.google.com/maps?q=34.01235,71.57838" target="_blank" class="text-teal-400 hover:underline flex items-center gap-1 font-semibold">
                   <i class="fa-solid fa-location-dot"></i> Current Pin
                 </a>
-                <a href="https://www.google.com/maps/dir/34.01235,71.57838/34.15008,71.74232" target="_blank" class="text-blue-400 hover:underline flex items-center gap-1 font-semibold">
+                <a href="https://www.google.com/maps/dir/34.01235,71.57838/34.13090,71.68900/34.14028,71.73144/34.14380,71.72984/34.15008,71.74232" target="_blank" class="text-blue-400 hover:underline flex items-center gap-1 font-semibold">
                   <i class="fa-solid fa-route"></i> Full Route on Google Maps
                 </a>
               </div>
@@ -757,6 +757,48 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
                 <i class="fa-brands fa-whatsapp mr-1"></i> Preview Alert on WhatsApp (0315-9915537)
               </a>
             </div>
+          </div>
+        </div>
+
+        <!-- ===== 30-DAY ACCIDENT RECORDS LOG (CHARSADDA ROAD - REAL MAP PINS) ===== -->
+        <div class="mt-6 pt-5 border-t border-slate-700/60">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div>
+              <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                <i class="fa-solid fa-clock-rotate-left text-red-400"></i>
+                <span>30-Day Accident Records — Charsadda Road</span>
+                <span id="accCountBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-red-950 text-red-300 border border-red-500/30">3 Records</span>
+              </h4>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Simulated 30-day demo records plotted on their <strong class="text-slate-200">real GPS locations</strong> on Google Maps (Pakistan). Click any record to zoom directly to the original spot.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <button onclick="showAllAccidentPins()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-teal-300 border border-teal-500/30 transition-all">
+                <i class="fa-solid fa-map-pin mr-1"></i> Fit All Pins
+              </button>
+              <button onclick="addRandomOldBazarOrRouteAccident()" class="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white transition-all shadow">
+                <i class="fa-solid fa-shuffle mr-1"></i> Add Random 30-Day Record
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/70">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                <tr>
+                  <th class="px-3 py-2.5">#</th>
+                  <th class="px-3 py-2.5">Date / Time (Last 30 Days)</th>
+                  <th class="px-3 py-2.5">Location (Charsadda Road)</th>
+                  <th class="px-3 py-2.5">Impact</th>
+                  <th class="px-3 py-2.5">GPS Coordinates</th>
+                  <th class="px-3 py-2.5 text-right">View Original Map</th>
+                </tr>
+              </thead>
+              <tbody id="accidentLogBody" class="divide-y divide-slate-800/80 text-slate-300">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1601,10 +1643,10 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
     }
 
     // 3c. FLAGSHIP: GSM/GPS Vehicle Location Tracking & Accident Detection (FYP)
-    // Real driving route: Peshawar GT Road (N-5) -> M-1/Charsadda Link -> Charsadda, Pakistan (31.84 km)
-    const VEH_ROUTE = [[34.01235,71.57838],[34.01297,71.57827],[34.01349,71.5793],[34.01438,71.58045],[34.01453,71.5831],[34.01447,71.58442],[34.01438,71.58553],[34.01522,71.58595],[34.01581,71.59281],[34.01622,71.60336],[34.01675,71.61342],[34.01726,71.62469],[34.01791,71.63096],[34.01945,71.64196],[34.01981,71.64672],[34.02022,71.6473],[34.02283,71.64514],[34.02499,71.64436],[34.02595,71.64404],[34.02654,71.64391],[34.0269,71.64464],[34.02705,71.6482],[34.02972,71.66205],[34.03325,71.67023],[34.04143,71.67911],[34.04475,71.68685],[34.04732,71.69523],[34.05685,71.7037],[34.07316,71.71137],[34.08342,71.71992],[34.08575,71.72625],[34.08795,71.73653],[34.0911,71.74041],[34.10079,71.74164],[34.10898,71.7431],[34.114,71.75168],[34.11627,71.76367],[34.1171,71.77738],[34.11812,71.78267],[34.12068,71.783],[34.12301,71.78507],[34.12472,71.7835],[34.12678,71.781],[34.12857,71.77857],[34.13278,71.77289],[34.139,71.76464],[34.14418,71.75771],[34.14919,71.751],[34.15154,71.74607],[34.15083,71.74425],[34.15008,71.74232]];
+    // Real Charsadda Road driving route: Peshawar GT Rd -> Sardaryab -> Choti Pul -> Old Bazar -> Charsadda (33.41 km)
+    const VEH_ROUTE = [[34.01235,71.57838],[34.01325,71.57865],[34.01442,71.58044],[34.01538,71.58035],[34.01794,71.58006],[34.02047,71.57977],[34.02402,71.5783],[34.02739,71.57639],[34.02942,71.57579],[34.03196,71.57822],[34.03515,71.57928],[34.03775,71.57835],[34.04254,71.57847],[34.04746,71.5818],[34.05684,71.58658],[34.06199,71.58913],[34.06609,71.59152],[34.07061,71.59255],[34.07566,71.59504],[34.07928,71.59663],[34.08143,71.59981],[34.08239,71.60379],[34.08483,71.60841],[34.0889,71.61071],[34.09201,71.60793],[34.0963,71.60971],[34.09998,71.61141],[34.1051,71.61348],[34.11117,71.60586],[34.11499,71.60317],[34.1183,71.60417],[34.12292,71.60859],[34.12332,71.60952],[34.12199,71.61517],[34.12047,71.63414],[34.12054,71.65],[34.12006,71.66068],[34.12006,71.67387],[34.12095,71.67888],[34.12526,71.68336],[34.12713,71.6873],[34.13194,71.68896],[34.13093,71.68872],[34.12815,71.68787],[34.13551,71.6934],[34.14253,71.7032],[34.15132,71.71779],[34.15147,71.72001],[34.14909,71.72166],[34.14556,71.7234],[34.14381,71.72619],[34.14119,71.7307],[34.1405,71.73128],[34.14279,71.73008],[34.14396,71.73044],[34.14381,71.73004],[34.14376,71.73007],[34.14453,71.73168],[34.14673,71.73547],[34.14873,71.74016],[34.15008,71.74232]];
     let vehIdx = 0;
-    let vehDir = 1; // Drives Peshawar GT Road -> Charsadda -> back
+    let vehDir = 1;
     let vehDriving = true;
     let vehEngineCut = false;
     let vehIgnitionOn = true;
@@ -1614,14 +1656,64 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
     let vehicleMarker = null;
     let vehTileLayers = {};
     let currentMapLayer = null;
+    let accidentLayerGroup = null;
+    let accidentMarkersById = {};
+
+    // Helper: format a date N days ago nicely
+    function formatDaysAgo(daysAgo, timeStr) {
+      const d = new Date(Date.now() - daysAgo * 86400000);
+      const mon = d.toLocaleString('en-US', { month: 'short' });
+      return mon + ' ' + d.getDate() + ', ' + d.getFullYear() + ' • ' + timeStr;
+    }
+
+    // 30-Day Simulated Accident Records on Real Charsadda Road / Charsadda GPS Coordinates
+    let ACCIDENT_RECORDS = [
+      {
+        id: 'acc-1',
+        daysAgo: 4,
+        time: '18:42 PKT',
+        location: 'Near Sardaryab, Charsadda Road',
+        note: 'High impact detected near Sardaryab bridge/checkpoint',
+        lat: 34.13090,
+        lng: 71.68900,
+        impact: '6.8g (HIGH)',
+        severity: 'high'
+      },
+      {
+        id: 'acc-2',
+        daysAgo: 14,
+        time: '13:15 PKT',
+        location: 'Choti Pul, Charsadda Road',
+        note: 'Moderate collision alert at Choti Pul road junction',
+        lat: 34.14028,
+        lng: 71.73144,
+        impact: '5.1g (MEDIUM)',
+        severity: 'medium'
+      },
+      {
+        id: 'acc-3',
+        daysAgo: 26,
+        time: '09:28 PKT',
+        location: 'Old Bazar, Charsadda (Random Demo)',
+        note: 'Simulated random impact record inside Old Bazar area',
+        lat: 34.14380,
+        lng: 71.72984,
+        impact: '3.9g (LOW-MED)',
+        severity: 'low'
+      }
+    ];
 
     function getApproxLandmark(idx) {
+      const [lat, lng] = VEH_ROUTE[idx];
+      const dist = (a, b, c, d) => Math.hypot(a - c, b - d);
+      if (dist(lat, lng, 34.13090, 71.68900) < 0.015) return 'Near Sardaryab';
+      if (dist(lat, lng, 34.14028, 71.73144) < 0.004) return 'Choti Pul';
+      if (dist(lat, lng, 34.14380, 71.72984) < 0.005) return 'Old Bazar, Charsadda';
       const pct = idx / (VEH_ROUTE.length - 1);
       if (pct < 0.14) return 'Peshawar GT Road';
-      if (pct < 0.30) return 'GT Road (Tarnab / Chamkani)';
-      if (pct < 0.48) return 'M-1 / Charsadda Link Road';
-      if (pct < 0.70) return 'Near Sardaryab / Interchange';
-      if (pct < 0.88) return 'Charsadda Road Approach';
+      if (pct < 0.48) return 'Charsadda Road';
+      if (pct < 0.72) return 'Near Sardaryab';
+      if (pct < 0.88) return 'Choti Pul Approach';
       return 'Charsadda City';
     }
 
@@ -1650,7 +1742,7 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
 
       currentMapLayer = vehTileLayers.googleRoad.addTo(vehicleMap);
 
-      // Google Maps-style blue navigation polyline
+      // Google Maps-style blue navigation polyline on real Charsadda Road
       const poly = L.polyline(VEH_ROUTE, { color: '#2563eb', weight: 5, opacity: 0.9 }).addTo(vehicleMap);
       L.polyline(VEH_ROUTE, { color: '#38bdf8', weight: 2, opacity: 0.9, dashArray: '6 6' }).addTo(vehicleMap);
 
@@ -1666,11 +1758,14 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
       // End Marker: Charsadda
       const endIcon = L.divIcon({
         className: '',
-        html: '<div style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.45);">Charsadda</div>',
-        iconSize: [74, 22],
-        iconAnchor: [37, 28]
+        html: '<div style="background:#0ea5e9;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;border:2px solid #fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.45);">Charsadda City</div>',
+        iconSize: [88, 22],
+        iconAnchor: [44, 28]
       });
       L.marker(VEH_ROUTE[VEH_ROUTE.length - 1], { icon: endIcon }).addTo(vehicleMap).bindPopup('<b>Destination:</b> Charsadda, KP, Pakistan');
+
+      // Layer group for 30-day accident pins
+      accidentLayerGroup = L.layerGroup().addTo(vehicleMap);
 
       // Moving Vehicle Marker
       const icon = L.divIcon({
@@ -1681,8 +1776,116 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
       });
       vehicleMarker = L.marker(VEH_ROUTE[0], { icon, zIndexOffset: 1000 }).addTo(vehicleMap);
 
-      // Fit full Peshawar GT Road <-> Charsadda route cleanly in view
+      renderAccidentRecords();
       vehicleMap.fitBounds(poly.getBounds(), { padding: [36, 36] });
+    }
+
+    function renderAccidentRecords() {
+      const tbody = document.getElementById('accidentLogBody');
+      const countBadge = document.getElementById('accCountBadge');
+      if (countBadge) countBadge.innerText = ACCIDENT_RECORDS.length + ' Records';
+
+      if (accidentLayerGroup) {
+        accidentLayerGroup.clearLayers();
+        accidentMarkersById = {};
+      }
+
+      if (!tbody) return;
+      let rows = '';
+      ACCIDENT_RECORDS.forEach((rec, i) => {
+        const dt = formatDaysAgo(rec.daysAgo, rec.time);
+        const sevColor = rec.severity === 'high' ? 'bg-red-950 text-red-400 border-red-500/40'
+          : (rec.severity === 'medium' ? 'bg-amber-950 text-amber-300 border-amber-500/40' : 'bg-yellow-950 text-yellow-300 border-yellow-500/40');
+        const pinColor = rec.severity === 'high' ? '#ef4444' : (rec.severity === 'medium' ? '#f59e0b' : '#eab308');
+        const mapsUrl = 'https://www.google.com/maps?q=' + rec.lat.toFixed(5) + ',' + rec.lng.toFixed(5);
+
+        rows += '<tr class="hover:bg-slate-900/80 transition-colors cursor-pointer" onclick="focusAccidentOnMap(\'' + rec.id + '\')">' +
+          '<td class="px-3 py-2.5 font-mono text-slate-500">' + (i + 1) + '</td>' +
+          '<td class="px-3 py-2.5 whitespace-nowrap"><span class="text-white font-semibold">' + dt + '</span><span class="block text-[10px] text-slate-500">' + rec.daysAgo + ' day' + (rec.daysAgo === 1 ? '' : 's') + ' ago</span></td>' +
+          '<td class="px-3 py-2.5"><span class="font-bold text-white">' + rec.location + '</span><span class="block text-[10px] text-slate-400">' + rec.note + '</span></td>' +
+          '<td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded font-mono text-[10px] border ' + sevColor + '">' + rec.impact + '</span></td>' +
+          '<td class="px-3 py-2.5 font-mono text-[11px] text-amber-300 whitespace-nowrap">' + rec.lat.toFixed(5) + ', ' + rec.lng.toFixed(5) + '</td>' +
+          '<td class="px-3 py-2.5 text-right whitespace-nowrap" onclick="event.stopPropagation()">' +
+            '<button onclick="focusAccidentOnMap(\'' + rec.id + '\')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 text-[10px] font-semibold mr-1.5">' +
+              '<i class="fa-solid fa-crosshairs mr-1"></i>Zoom' +
+            '</button>' +
+            '<a href="' + mapsUrl + '" target="_blank" class="px-2 py-1 rounded bg-blue-600/80 hover:bg-blue-500 text-white text-[10px] font-semibold inline-flex items-center gap-1">' +
+              '<i class="fa-solid fa-map-location-dot"></i> Google Maps' +
+            '</a>' +
+          '</td>' +
+        '</tr>';
+
+        if (accidentLayerGroup && typeof L !== 'undefined') {
+          const pinIcon = L.divIcon({
+            className: '',
+            html: '<div style="width:24px;height:24px;border-radius:50%;background:' + pinColor + ';border:2px solid #fff;box-shadow:0 0 12px ' + pinColor + ';display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;">' + (i + 1) + '</div>',
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          });
+          const popupHtml =
+            '<div style="font-size:12px;line-height:1.45;">' +
+              '<b style="color:#dc2626;">Accident Record #' + (i + 1) + '</b><br>' +
+              '<b>' + rec.location + '</b><br>' +
+              '<span style="color:#475569;">' + dt + ' (Simulated)</span><br>' +
+              'Impact: <b>' + rec.impact + '</b><br>' +
+              'GPS: <code>' + rec.lat.toFixed(5) + ', ' + rec.lng.toFixed(5) + '</code><br>' +
+              '<a href="' + mapsUrl + '" target="_blank" style="color:#2563eb;font-weight:700;text-decoration:underline;">Open Original on Google Maps →</a>' +
+            '</div>';
+          const marker = L.marker([rec.lat, rec.lng], { icon: pinIcon, zIndexOffset: 700 }).addTo(accidentLayerGroup).bindPopup(popupHtml);
+          accidentMarkersById[rec.id] = marker;
+        }
+      });
+      tbody.innerHTML = rows;
+    }
+
+    function focusAccidentOnMap(id) {
+      const rec = ACCIDENT_RECORDS.find(r => r.id === id);
+      if (!rec || !vehicleMap) return;
+      document.getElementById('vehicleMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      vehicleMap.flyTo([rec.lat, rec.lng], 16, { duration: 1.0 });
+      const marker = accidentMarkersById[id];
+      if (marker) setTimeout(() => marker.openPopup(), 650);
+
+      const mapsUrl = 'https://www.google.com/maps?q=' + rec.lat.toFixed(5) + ',' + rec.lng.toFixed(5);
+      setVehSms(
+        '📋 30-DAY ACCIDENT LOG ENTRY (DEMO)\nLocation: ' + rec.location + '\nDate: ' + formatDaysAgo(rec.daysAgo, rec.time) + '\nImpact: ' + rec.impact + '\nOriginal Google Maps Pin:\n' + mapsUrl,
+        rec.daysAgo + 'd ago'
+      );
+    }
+
+    function showAllAccidentPins() {
+      if (!vehicleMap || ACCIDENT_RECORDS.length === 0) return;
+      const bounds = L.latLngBounds(ACCIDENT_RECORDS.map(r => [r.lat, r.lng]));
+      vehicleMap.fitBounds(bounds, { padding: [55, 55], maxZoom: 15 });
+    }
+
+    function addRandomOldBazarOrRouteAccident() {
+      const pool = [
+        { name: 'Old Bazar, Charsadda (Random)', lat: 34.14380 + (Math.random() - 0.5) * 0.0025, lng: 71.72984 + (Math.random() - 0.5) * 0.0025 },
+        { name: 'Near Sardaryab, Charsadda Rd (Random)', lat: 34.13090 + (Math.random() - 0.5) * 0.004, lng: 71.68900 + (Math.random() - 0.5) * 0.004 },
+        { name: 'Choti Pul, Charsadda Rd (Random)', lat: 34.14028 + (Math.random() - 0.5) * 0.0025, lng: 71.73144 + (Math.random() - 0.5) * 0.0025 }
+      ];
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      const daysAgo = 1 + Math.floor(Math.random() * 29);
+      const hr = String(Math.floor(Math.random() * 24)).padStart(2, '0');
+      const mn = String(Math.floor(Math.random() * 60)).padStart(2, '0');
+      const g = (3.5 + Math.random() * 4.5).toFixed(1);
+      const sev = g >= 6.0 ? 'high' : (g >= 4.5 ? 'medium' : 'low');
+      const rec = {
+        id: 'acc-' + Date.now(),
+        daysAgo,
+        time: hr + ':' + mn + ' PKT',
+        location: pick.name,
+        note: 'Generated random 30-day demo event on Charsadda Road',
+        lat: +pick.lat.toFixed(5),
+        lng: +pick.lng.toFixed(5),
+        impact: g + 'g (' + sev.toUpperCase() + ')',
+        severity: sev
+      };
+      ACCIDENT_RECORDS.unshift(rec);
+      ACCIDENT_RECORDS.sort((a, b) => a.daysAgo - b.daysAgo);
+      renderAccidentRecords();
+      focusAccidentOnMap(rec.id);
     }
 
     function setVehMapLayer(key) {
@@ -1818,7 +2021,22 @@ Monitoring vibration sensor, door &amp; ignition...</pre>
         '🚨 EMERGENCY: ACCIDENT DETECTED!\nVibration sensor triggered impact alert.\nGoogle Maps Location:\nhttps://www.google.com/maps?q=' + lat.toFixed(4) + ',' + lng.toFixed(4) + '\nAlert sent via SIM800 GSM.',
         'SMS SENT!'
       );
-      if (vehicleMap) vehicleMap.panTo([lat, lng]);
+      const now = new Date();
+      const tStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' PKT';
+      const liveRec = {
+        id: 'acc-live-' + Date.now(),
+        daysAgo: 0,
+        time: tStr,
+        location: getApproxLandmark(vehIdx) + ' (Live Sim)',
+        note: 'Triggered live from interactive simulator',
+        lat: +lat.toFixed(5),
+        lng: +lng.toFixed(5),
+        impact: '6.8g (HIGH)',
+        severity: 'high'
+      };
+      ACCIDENT_RECORDS.unshift(liveRec);
+      renderAccidentRecords();
+      if (vehicleMap) vehicleMap.flyTo([lat, lng], 15, { duration: 0.8 });
       updateVehReadouts();
     }
 
